@@ -1,0 +1,106 @@
+{
+  "coordinator": {
+    "service": "coordinator",
+    "status": "running",
+    "instance": "66744@LAPTOP-AJIV34T3",
+    "http_threads": 64,
+    "design": "A",
+    "now_ms": 1796247175208,
+    "doc_replicas": 2,
+    "metrics": {
+      "process_cpu": 0.017,
+      "host_cpu": 0.47,
+      "host_memory_total_mb": 15741,
+      "host_memory_free_mb": 2376,
+      "cores": 16,
+      "heap_used_mb": 21,
+      "heap_committed_mb": 246,
+      "heap_max_mb": 3936,
+      "jvm_threads": 40,
+      "net_rx_bytes": 1422550930,
+      "net_tx_bytes": 3000830740,
+      "sampled_at_ms": 1796247175208
+    }
+  },
+  "coordinator_clock_offset_ms": 0,
+  "gateway": {
+    "service": "gateway",
+    "status": "running",
+    "instance": "106448@LAPTOP-AJIV34T3",
+    "http_threads": 128,
+    "gateway_id": "gw-930486"
+  },
+  "gateway_pool": {
+    "now_ms": 1796247175222,
+    "last_refresh_at": 1796247175024,
+    "coordinator_reachable": true,
+    "backends": [
+      {
+        "worker_id": "local-w1",
+        "ejected": false,
+        "url": "http://127.0.0.1:7100"
+      }
+    ]
+  },
+  "workers": [
+    {
+      "worker_id": "local-w1",
+      "url": "http://127.0.0.1:7100",
+      "hostname": "LAPTOP-AJIV34T3",
+      "alive": true,
+      "roles": [
+        "ingest",
+        "index",
+        "search"
+      ],
+      "registration": {
+        "worker_id": "local-w1",
+        "url": "http://127.0.0.1:7100",
+        "host": "127.0.0.1",
+        "hostname": "LAPTOP-AJIV34T3",
+        "design": "A",
+        "pid": 111352,
+        "threads": {
+          "http": 64,
+          "ingest": 2,
+          "index": 2
+        },
+        "cores": 16,
+        "max_heap_mb": 768,
+        "data_dir": "C:\\tmp\\s3pilot\\worker-1",
+        "roles": [
+          "ingest",
+          "index",
+          "search"
+        ]
+      },
+      "threads": {
+        "http": 64,
+        "ingest": 2,
+        "index": 2
+      },
+      "metrics": {
+        "process_cpu": 0.017,
+        "host_cpu": 0.395,
+        "host_memory_total_mb": 15741,
+        "host_memory_free_mb": 2413,
+        "cores": 16,
+        "heap_used_mb": 17,
+        "heap_committed_mb": 246,
+        "heap_max_mb": 768,
+        "jvm_threads": 45,
+        "net_rx_bytes": 1421226831,
+        "net_tx_bytes": 3000668403,
+        "sampled_at_ms": 1796247174686
+      }
+    }
+  ],
+  "runner": {
+    "hostname": "LAPTOP-AJIV34T3",
+    "java": "17.0.20.1",
+    "os": "Windows 11 10.0",
+    "cores": 16
+  },
+  "physical_hosts_with_workers": 1,
+  "worker_processes": 1
+}

@@ -1,0 +1,284 @@
+{
+  "run_id": "chaos-two-nodes-B-pilot-3proc-20261202-221106",
+  "design": "B",
+  "label": "pilot-3proc",
+  "scenario": "two-nodes",
+  "fault_type": "controlled process stop of the worker (supervisor restart after DOWN_S)",
+  "victims": [
+    "local-w2",
+    "local-w3"
+  ],
+  "victim_hosts": [
+    "http://127.0.0.1:7110",
+    "http://127.0.0.1:7120"
+  ],
+  "concurrent_node_losses": 2,
+  "declared_tolerance": 1,
+  "limit_test": true,
+  "parameters": {
+    "before_s": 15,
+    "down_s": 20,
+    "after_s": 20,
+    "rate": 30,
+    "ingest_books": 300,
+    "base_books": 100
+  },
+  "timeline_ms": {
+    "load_start": 0,
+    "books_submitted": 13041,
+    "fault": 15046,
+    "victims_out_of_pool": 16968,
+    "victims_ready_again": 40276,
+    "pipeline_done": 60278
+  },
+  "availability": {
+    "before": {
+      "requests": 450,
+      "successful": 450,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 14.973,
+      "qps": 30.05,
+      "mean_ms": 11.11,
+      "p50_ms": 4.06,
+      "p95_ms": 68.65,
+      "p99_ms": 110.86,
+      "max_ms": 157.25,
+      "served_by": {
+        "local-w3": 150,
+        "local-w1": 150,
+        "local-w2": 150
+      }
+    },
+    "during": {
+      "requests": 757,
+      "successful": 756,
+      "errors": 1,
+      "timeouts": 0,
+      "window_s": 25.186,
+      "qps": 30.02,
+      "mean_ms": 24.4,
+      "p50_ms": 3.46,
+      "p95_ms": 36.42,
+      "p99_ms": 745.19,
+      "max_ms": 968.31,
+      "served_by": {
+        "local-w3": 3,
+        "local-w1": 751,
+        "local-w2": 2
+      }
+    },
+    "after": {
+      "requests": 601,
+      "successful": 601,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 19.957,
+      "qps": 30.11,
+      "mean_ms": 58.69,
+      "p50_ms": 4.79,
+      "p95_ms": 345.39,
+      "p99_ms": 1271.19,
+      "max_ms": 1520.06,
+      "served_by": {
+        "local-w1": 207,
+        "local-w2": 197,
+        "local-w3": 197
+      }
+    },
+    "failed_requests_total": 1,
+    "seconds_with_no_successful_answer": [],
+    "longest_outage_s": 0,
+    "continuously_available": false,
+    "first_failure_after_fault_ms": 1888,
+    "last_failure_after_fault_ms": 1888,
+    "victim_serves_again_after_fault_ms": {
+      "local-w2": 25568,
+      "local-w3": 25586
+    }
+  },
+  "detection_and_takeover": {
+    "detection": {
+      "local-w2": {
+        "pool_leave_after_ms": 1843,
+        "declared_dead_after_ms": 2854,
+        "alive_again_after_ms": 22015,
+        "pool_join_after_ms": 25043,
+        "gateway_stops_routing_after_ms": 836
+      },
+      "local-w3": {
+        "pool_leave_after_ms": 1843,
+        "declared_dead_after_ms": 2854,
+        "alive_again_after_ms": 22015,
+        "pool_join_after_ms": 25043,
+        "gateway_stops_routing_after_ms": 819
+      }
+    },
+    "tasks_taken_over": [
+      {
+        "book_id": 135,
+        "claimed_after_fault_ms": 2872,
+        "new_worker": "local-w1",
+        "task": "index",
+        "released_after_fault_ms": 2854
+      },
+      {
+        "book_id": 136,
+        "claimed_after_fault_ms": 2880,
+        "new_worker": "local-w1",
+        "task": "index",
+        "released_after_fault_ms": 2854
+      },
+      {
+        "book_id": 175,
+        "claimed_after_fault_ms": 2887,
+        "new_worker": "local-w1",
+        "task": "ingest",
+        "released_after_fault_ms": 2854
+      },
+      {
+        "book_id": 142,
+        "claimed_after_fault_ms": 2890,
+        "new_worker": "local-w1",
+        "task": "index",
+        "released_after_fault_ms": 2854
+      },
+      {
+        "book_id": 187,
+        "claimed_after_fault_ms": 2901,
+        "new_worker": "local-w1",
+        "task": "ingest",
+        "released_after_fault_ms": 2854
+      },
+      {
+        "book_id": 144,
+        "claimed_after_fault_ms": 2902,
+        "new_worker": "local-w1",
+        "task": "index",
+        "released_after_fault_ms": 2854
+      },
+      {
+        "book_id": 189,
+        "claimed_after_fault_ms": 2943,
+        "new_worker": "local-w1",
+        "task": "ingest",
+        "released_after_fault_ms": 2854
+      },
+      {
+        "book_id": 190,
+        "claimed_after_fault_ms": 2972,
+        "new_worker": "local-w1",
+        "task": "ingest",
+        "released_after_fault_ms": 2854
+      }
+    ],
+    "released_never_reclaimed": [],
+    "event_counts": {
+      "claim_ingest": 304,
+      "ingested": 300,
+      "claim_index": 376,
+      "indexed": 300,
+      "retry": 72,
+      "pool_leave": 2,
+      "dead": 2,
+      "released": 8,
+      "alive": 2,
+      "pool_join": 2
+    }
+  },
+  "integrity": {
+    "no_data_loss_observed": false,
+    "tasks_not_indexed": {},
+    "documents": {
+      "acknowledged": 400,
+      "with_all_2_copies": 184,
+      "under_replicated": 216,
+      "temporarily_inaccessible": 0,
+      "lost": 0,
+      "lost_ids": []
+    },
+    "query_results_equal_reference": false,
+    "index": {
+      "acknowledged_updates": 400,
+      "per_backend": {
+        "local-w1": {
+          "present": 341,
+          "wrong_word_count": 0,
+          "missing": 59
+        },
+        "local-w2": {
+          "present": 341,
+          "wrong_word_count": 0,
+          "missing": 59
+        },
+        "local-w3": {
+          "present": 341,
+          "wrong_word_count": 0,
+          "missing": 59
+        }
+      },
+      "books_missing_somewhere": 59,
+      "missing_ids": [
+        1,
+        129,
+        2,
+        131,
+        132,
+        133,
+        6,
+        7,
+        9,
+        137,
+        12,
+        140,
+        14,
+        17,
+        18,
+        19,
+        20,
+        22,
+        24,
+        26,
+        27,
+        37,
+        39,
+        43,
+        45,
+        46,
+        49,
+        50,
+        53,
+        57,
+        58,
+        59,
+        61,
+        64,
+        65,
+        68,
+        70,
+        73,
+        77,
+        78,
+        79,
+        81,
+        85,
+        90,
+        92,
+        94,
+        100,
+        101,
+        106,
+        108,
+        111,
+        118,
+        119,
+        120,
+        121,
+        124,
+        125,
+        126,
+        127
+      ]
+    }
+  }
+}

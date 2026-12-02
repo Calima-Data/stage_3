@@ -1,0 +1,265 @@
+{
+  "run_id": "chaos-two-nodes-B-pilot-3proc-20261202-215910",
+  "design": "B",
+  "label": "pilot-3proc",
+  "scenario": "two-nodes",
+  "fault_type": "controlled process stop of the worker (supervisor restart after DOWN_S)",
+  "victims": [
+    "local-w2",
+    "local-w3"
+  ],
+  "victim_hosts": [
+    "http://127.0.0.1:7110",
+    "http://127.0.0.1:7120"
+  ],
+  "concurrent_node_losses": 2,
+  "declared_tolerance": 1,
+  "limit_test": true,
+  "parameters": {
+    "before_s": 15,
+    "base_books": 100,
+    "ingest_books": 300,
+    "rate": 30,
+    "after_s": 20,
+    "down_s": 20
+  },
+  "timeline_ms": {
+    "load_start": 0,
+    "books_submitted": 13061,
+    "fault": 15103,
+    "victims_out_of_pool": 16678,
+    "victims_ready_again": 41009,
+    "pipeline_done": 61013
+  },
+  "availability": {
+    "before": {
+      "requests": 451,
+      "successful": 451,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 15.006,
+      "qps": 30.05,
+      "mean_ms": 13.33,
+      "p50_ms": 3.29,
+      "p95_ms": 89.59,
+      "p99_ms": 183.83,
+      "max_ms": 241.95,
+      "served_by": {
+        "local-w3": 151,
+        "local-w1": 150,
+        "local-w2": 150
+      }
+    },
+    "during": {
+      "requests": 778,
+      "successful": 773,
+      "errors": 5,
+      "timeouts": 0,
+      "window_s": 25.846,
+      "qps": 29.91,
+      "mean_ms": 17.98,
+      "p50_ms": 2.86,
+      "p95_ms": 23.83,
+      "p99_ms": 569.16,
+      "max_ms": 879.68,
+      "served_by": {
+        "local-w2": 3,
+        "local-w1": 767,
+        "local-w3": 3
+      }
+    },
+    "after": {
+      "requests": 601,
+      "successful": 601,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 19.996,
+      "qps": 30.06,
+      "mean_ms": 20.67,
+      "p50_ms": 4.21,
+      "p95_ms": 86.01,
+      "p99_ms": 434.42,
+      "max_ms": 643.37,
+      "served_by": {
+        "local-w2": 207,
+        "local-w3": 206,
+        "local-w1": 188
+      }
+    },
+    "failed_requests_total": 5,
+    "seconds_with_no_successful_answer": [],
+    "longest_outage_s": 0,
+    "continuously_available": false,
+    "first_failure_after_fault_ms": 308,
+    "last_failure_after_fault_ms": 710,
+    "victim_serves_again_after_fault_ms": {
+      "local-w2": 25910,
+      "local-w3": 25946
+    }
+  },
+  "detection_and_takeover": {
+    "detection": {
+      "local-w2": {
+        "pool_leave_after_ms": 1471,
+        "declared_dead_after_ms": 2485,
+        "alive_again_after_ms": 21640,
+        "pool_join_after_ms": 25685,
+        "gateway_stops_routing_after_ms": 832
+      },
+      "local-w3": {
+        "pool_leave_after_ms": 1471,
+        "declared_dead_after_ms": 2485,
+        "alive_again_after_ms": 21640,
+        "pool_join_after_ms": 25685,
+        "gateway_stops_routing_after_ms": 811
+      }
+    },
+    "tasks_taken_over": [
+      {
+        "claimed_after_fault_ms": 2503,
+        "book_id": 175,
+        "released_after_fault_ms": 2485,
+        "task": "ingest",
+        "new_worker": "local-w1"
+      },
+      {
+        "claimed_after_fault_ms": 2530,
+        "book_id": 135,
+        "released_after_fault_ms": 2485,
+        "task": "index",
+        "new_worker": "local-w1"
+      },
+      {
+        "claimed_after_fault_ms": 2531,
+        "book_id": 136,
+        "released_after_fault_ms": 2485,
+        "task": "index",
+        "new_worker": "local-w1"
+      },
+      {
+        "claimed_after_fault_ms": 2538,
+        "book_id": 142,
+        "released_after_fault_ms": 2485,
+        "task": "index",
+        "new_worker": "local-w1"
+      },
+      {
+        "claimed_after_fault_ms": 2545,
+        "book_id": 178,
+        "released_after_fault_ms": 2485,
+        "task": "ingest",
+        "new_worker": "local-w1"
+      },
+      {
+        "claimed_after_fault_ms": 2548,
+        "book_id": 144,
+        "released_after_fault_ms": 2485,
+        "task": "index",
+        "new_worker": "local-w1"
+      },
+      {
+        "claimed_after_fault_ms": 2590,
+        "book_id": 179,
+        "released_after_fault_ms": 2485,
+        "task": "ingest",
+        "new_worker": "local-w1"
+      },
+      {
+        "claimed_after_fault_ms": 2625,
+        "book_id": 180,
+        "released_after_fault_ms": 2485,
+        "task": "ingest",
+        "new_worker": "local-w1"
+      }
+    ],
+    "released_never_reclaimed": [],
+    "event_counts": {
+      "claim_ingest": 304,
+      "ingested": 300,
+      "claim_index": 357,
+      "indexed": 300,
+      "retry": 53,
+      "pool_leave": 3,
+      "dead": 2,
+      "released": 8,
+      "alive": 2,
+      "pool_join": 3
+    }
+  },
+  "integrity": {
+    "no_data_loss_observed": false,
+    "index": {
+      "acknowledged_updates": 400,
+      "per_backend": {
+        "local-w1": {
+          "wrong_word_count": 0,
+          "present": 360,
+          "missing": 40
+        },
+        "local-w2": {
+          "wrong_word_count": 0,
+          "present": 360,
+          "missing": 40
+        },
+        "local-w3": {
+          "wrong_word_count": 0,
+          "present": 360,
+          "missing": 40
+        }
+      },
+      "books_missing_somewhere": 40,
+      "missing_ids": [
+        64,
+        68,
+        69,
+        71,
+        72,
+        137,
+        10,
+        75,
+        139,
+        12,
+        140,
+        17,
+        81,
+        84,
+        85,
+        22,
+        86,
+        24,
+        26,
+        92,
+        93,
+        30,
+        32,
+        98,
+        100,
+        38,
+        39,
+        106,
+        43,
+        46,
+        47,
+        50,
+        51,
+        53,
+        120,
+        57,
+        58,
+        59,
+        124,
+        126
+      ]
+    },
+    "query_results_equal_reference": false,
+    "documents": {
+      "acknowledged": 400,
+      "with_all_2_copies": 174,
+      "under_replicated": 226,
+      "temporarily_inaccessible": 0,
+      "lost": 0,
+      "lost_ids": []
+    },
+    "tasks_not_indexed": {}
+  }
+}

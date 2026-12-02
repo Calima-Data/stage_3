@@ -1,0 +1,25 @@
+{
+  "events": [
+    {
+      "at_ms": 1796247791178,
+      "event": "eject",
+      "worker_id": "local-w3",
+      "url": "http://127.0.0.1:7120",
+      "source": "gateway: ConnectException"
+    },
+    {
+      "at_ms": 1796247792691,
+      "event": "leave",
+      "worker_id": "local-w3",
+      "url": "http://127.0.0.1:7120",
+      "source": "registry"
+    },
+    {
+      "at_ms": 1796247839314,
+      "event": "join",
+      "worker_id": "local-w3",
+      "url": "http://127.0.0.1:7120",
+      "source": "registry"
+    }
+  ]
+}

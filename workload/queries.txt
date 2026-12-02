@@ -1,0 +1,101 @@
+# Fixed query set (scripts/make_queries.py, seed 42): 80 from the course client's word list, 20 content queries.
+from
+seem farm
+difficult
+flat
+buy
+some but
+let
+settle
+kept
+lost
+city decide
+colony require
+element
+tone
+space idea
+eye
+get down
+any sing
+floor mile
+control
+fraction just
+number wish
+block lie
+finish self
+an
+chair
+sound noise
+wrong
+appear
+foot else
+add war
+food experiment
+break spend
+safe
+ride
+even
+serve book
+office
+shoe provide
+far
+triangle
+note care
+four
+between organ
+fall season
+too river
+next
+caught jump
+discuss gone
+table thought
+ice
+may electric
+throw
+play
+poem
+seven her
+road seven
+hunt walk
+crease
+trade
+agree son
+man plain
+read foot
+market
+quotient wide
+weight
+broad
+opposite middle
+play
+corner spell
+shall
+ball they
+parent
+oxygen hat
+real them
+oxygen
+know
+search him
+think
+proper wall
+whale
+monster
+rabbit
+detective
+marriage
+vampire
+treasure island
+white whale
+mad hatter
+elizabeth darcy
+sherlock holmes
+war peace
+love letter
+king queen
+ship captain
+garden
+revolution
+philosophy
+quijote
+misérables

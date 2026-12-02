@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "at_ms": 1796248614989,
+      "event": "eject",
+      "worker_id": "local-w1",
+      "url": "http://127.0.0.1:7100",
+      "source": "gateway: answered 503"
+    },
+    {
+      "at_ms": 1796248616088,
+      "event": "leave",
+      "worker_id": "local-w1",
+      "url": "http://127.0.0.1:7100",
+      "source": "registry"
+    },
+    {
+      "at_ms": 1796248620187,
+      "event": "join",
+      "worker_id": "local-w1",
+      "url": "http://127.0.0.1:7100",
+      "source": "registry"
+    },
+    {
+      "at_ms": 1796248625963,
+      "event": "eject",
+      "worker_id": "local-w3",
+      "url": "http://127.0.0.1:7120",
+      "source": "gateway: ConnectException"
+    },
+    {
+      "at_ms": 1796248627376,
+      "event": "leave",
+      "worker_id": "local-w3",
+      "url": "http://127.0.0.1:7120",
+      "source": "registry"
+    },
+    {
+      "at_ms": 1796248645293,
+      "event": "join",
+      "worker_id": "local-w3",
+      "url": "http://127.0.0.1:7120",
+      "source": "registry"
+    }
+  ]
+}

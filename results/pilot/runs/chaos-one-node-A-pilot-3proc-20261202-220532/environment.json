@@ -1,0 +1,218 @@
+{
+  "coordinator": {
+    "service": "coordinator",
+    "status": "running",
+    "instance": "115488@LAPTOP-AJIV34T3",
+    "http_threads": 64,
+    "design": "A",
+    "now_ms": 1796249141758,
+    "doc_replicas": 2,
+    "metrics": {
+      "process_cpu": 0.014,
+      "host_cpu": 0.333,
+      "host_memory_total_mb": 15741,
+      "host_memory_free_mb": 2763,
+      "cores": 16,
+      "heap_used_mb": 67,
+      "heap_committed_mb": 246,
+      "heap_max_mb": 3936,
+      "jvm_threads": 57,
+      "net_rx_bytes": 1466208446,
+      "net_tx_bytes": 3247161937,
+      "sampled_at_ms": 1796249141758
+    }
+  },
+  "coordinator_clock_offset_ms": 0,
+  "gateway": {
+    "service": "gateway",
+    "status": "running",
+    "instance": "116368@LAPTOP-AJIV34T3",
+    "http_threads": 128,
+    "gateway_id": "gw-786387"
+  },
+  "gateway_pool": {
+    "now_ms": 1796249141768,
+    "last_refresh_at": 1796249141281,
+    "coordinator_reachable": true,
+    "backends": [
+      {
+        "url": "http://127.0.0.1:7100",
+        "ejected": false,
+        "worker_id": "local-w1"
+      },
+      {
+        "url": "http://127.0.0.1:7110",
+        "ejected": false,
+        "worker_id": "local-w2"
+      },
+      {
+        "url": "http://127.0.0.1:7120",
+        "ejected": false,
+        "worker_id": "local-w3"
+      }
+    ]
+  },
+  "workers": [
+    {
+      "worker_id": "local-w1",
+      "url": "http://127.0.0.1:7100",
+      "hostname": "LAPTOP-AJIV34T3",
+      "alive": true,
+      "roles": [
+        "ingest",
+        "index",
+        "search"
+      ],
+      "registration": {
+        "worker_id": "local-w1",
+        "url": "http://127.0.0.1:7100",
+        "host": "127.0.0.1",
+        "hostname": "LAPTOP-AJIV34T3",
+        "design": "A",
+        "pid": 113668,
+        "threads": {
+          "http": 64,
+          "ingest": 2,
+          "index": 2
+        },
+        "cores": 16,
+        "max_heap_mb": 768,
+        "data_dir": "C:\\tmp\\s3pilot\\worker-1",
+        "roles": [
+          "ingest",
+          "index",
+          "search"
+        ]
+      },
+      "threads": {
+        "http": 64,
+        "ingest": 2,
+        "index": 2
+      },
+      "metrics": {
+        "process_cpu": 0.074,
+        "host_cpu": 0.391,
+        "host_memory_total_mb": 15741,
+        "host_memory_free_mb": 2723,
+        "cores": 16,
+        "heap_used_mb": 114,
+        "heap_committed_mb": 234,
+        "heap_max_mb": 768,
+        "jvm_threads": 54,
+        "net_rx_bytes": 1466208446,
+        "net_tx_bytes": 3247159606,
+        "sampled_at_ms": 1796249141609
+      }
+    },
+    {
+      "worker_id": "local-w2",
+      "url": "http://127.0.0.1:7110",
+      "hostname": "LAPTOP-AJIV34T3",
+      "alive": true,
+      "roles": [
+        "ingest",
+        "index",
+        "search"
+      ],
+      "registration": {
+        "worker_id": "local-w2",
+        "url": "http://127.0.0.1:7110",
+        "host": "127.0.0.1",
+        "hostname": "LAPTOP-AJIV34T3",
+        "design": "A",
+        "pid": 113532,
+        "threads": {
+          "http": 64,
+          "ingest": 2,
+          "index": 2
+        },
+        "cores": 16,
+        "max_heap_mb": 768,
+        "data_dir": "C:\\tmp\\s3pilot\\worker-2",
+        "roles": [
+          "ingest",
+          "index",
+          "search"
+        ]
+      },
+      "threads": {
+        "http": 64,
+        "ingest": 2,
+        "index": 2
+      },
+      "metrics": {
+        "process_cpu": 0.071,
+        "host_cpu": 0.393,
+        "host_memory_total_mb": 15741,
+        "host_memory_free_mb": 2722,
+        "cores": 16,
+        "heap_used_mb": 71,
+        "heap_committed_mb": 170,
+        "heap_max_mb": 768,
+        "jvm_threads": 52,
+        "net_rx_bytes": 1466200564,
+        "net_tx_bytes": 3246979944,
+        "sampled_at_ms": 1796249141609
+      }
+    },
+    {
+      "worker_id": "local-w3",
+      "url": "http://127.0.0.1:7120",
+      "hostname": "LAPTOP-AJIV34T3",
+      "alive": true,
+      "roles": [
+        "ingest",
+        "index",
+        "search"
+      ],
+      "registration": {
+        "worker_id": "local-w3",
+        "url": "http://127.0.0.1:7120",
+        "host": "127.0.0.1",
+        "hostname": "LAPTOP-AJIV34T3",
+        "design": "A",
+        "pid": 115928,
+        "threads": {
+          "http": 64,
+          "ingest": 2,
+          "index": 2
+        },
+        "cores": 16,
+        "max_heap_mb": 768,
+        "data_dir": "C:\\tmp\\s3pilot\\worker-3",
+        "roles": [
+          "ingest",
+          "index",
+          "search"
+        ]
+      },
+      "threads": {
+        "http": 64,
+        "ingest": 2,
+        "index": 2
+      },
+      "metrics": {
+        "process_cpu": 0.073,
+        "host_cpu": 0.364,
+        "host_memory_total_mb": 15741,
+        "host_memory_free_mb": 2704,
+        "cores": 16,
+        "heap_used_mb": 148,
+        "heap_committed_mb": 241,
+        "heap_max_mb": 768,
+        "jvm_threads": 50,
+        "net_rx_bytes": 1466200564,
+        "net_tx_bytes": 3246979944,
+        "sampled_at_ms": 1796249141609
+      }
+    }
+  ],
+  "runner": {
+    "hostname": "LAPTOP-AJIV34T3",
+    "java": "17.0.20.1",
+    "os": "Windows 11 10.0",
+    "cores": 16
+  },
+  "physical_hosts_with_workers": 1,
+  "worker_processes": 3
+}

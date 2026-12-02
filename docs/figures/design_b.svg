@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/>
+    </marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2b6cb0"/>
+    </marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c05621"/>
+    </marker>
+  </defs>
+  <rect width="960" height="580" fill="#ffffff"/>
+  <text x="20" y="28" font-size="17" font-weight="600" fill="#1a202c">Design B: one index partitioned by term across the RAM of all workers (Hazelcast)</text>
+
+  <rect x="20" y="48" width="920" height="130" rx="8" fill="#f7fafc" stroke="#a0aec0" stroke-dasharray="5 4"/>
+  <text x="32" y="68" font-size="12" fill="#4a5568">Infrastructure machine (supporting processes, not workers)</text>
+  <rect x="40" y="80" width="230" height="84" rx="6" fill="#ebf8ff" stroke="#2b6cb0"/>
+  <text x="155" y="104" text-anchor="middle" font-weight="600">Gateway :8080</text>
+  <text x="155" y="124" text-anchor="middle" font-size="12">round-robin over READY members</text>
+  <text x="155" y="142" text-anchor="middle" font-size="12">eject on failure, try up to 3</text>
+  <rect x="330" y="80" width="400" height="84" rx="6" fill="#fffaf0" stroke="#c05621"/>
+  <text x="530" y="104" text-anchor="middle" font-weight="600">Coordinator :7000</text>
+  <text x="530" y="124" text-anchor="middle" font-size="12">work queue (claims, tokens, leases) · registry + health checks</text>
+  <text x="530" y="142" text-anchor="middle" font-size="12">tells new members where the Hazelcast cluster is</text>
+  <rect x="770" y="80" width="150" height="84" rx="6" fill="#f0fff4" stroke="#38a169"/>
+  <text x="845" y="112" text-anchor="middle" font-weight="600">Gutenberg</text>
+  <text x="845" y="130" text-anchor="middle" font-weight="600">stand-in :7900</text>
+  <line x1="270" y1="122" x2="330" y2="122" stroke="#2d3748" marker-end="url(#arrow)"/>
+
+  <!-- the Hazelcast cluster -->
+  <rect x="30" y="250" width="900" height="270" rx="10" fill="#fffdf7" stroke="#c05621" stroke-dasharray="6 4"/>
+  <text x="44" y="272" font-size="12" fill="#c05621" font-weight="600">Hazelcast cluster: 271 partitions per map, 1 synchronous backup on another member (HZ_BACKUPS)</text>
+  <g>
+    <rect x="50" y="285" width="270" height="215" rx="8" fill="#ffffff" stroke="#2d3748"/>
+    <text x="185" y="307" text-anchor="middle" font-weight="600">worker-1 (machine 1) :7100 · :5701</text>
+    <rect x="68" y="320" width="234" height="44" rx="5" fill="#f0fff4" stroke="#38a169"/>
+    <text x="185" y="347" text-anchor="middle" font-size="12">datalake (local disk), 2 copies/book</text>
+    <rect x="68" y="374" width="234" height="110" rx="5" fill="#fff5eb" stroke="#c05621"/>
+    <text x="185" y="396" text-anchor="middle" font-size="12" font-weight="600">member RAM</text>
+    <text x="185" y="416" text-anchor="middle" font-size="11">owns ~1/N of partitions</text>
+    <text x="185" y="434" text-anchor="middle" font-size="11">postings: "whale" → [(5,3),(17,8)…]</text>
+    <text x="185" y="452" text-anchor="middle" font-size="11">books: id → metadata (near cache)</text>
+    <text x="185" y="470" text-anchor="middle" font-size="11" fill="#4a5568">+ backups of other members' partitions</text>
+  </g>
+  <g>
+    <rect x="345" y="285" width="270" height="215" rx="8" fill="#ffffff" stroke="#2d3748"/>
+    <text x="480" y="307" text-anchor="middle" font-weight="600">worker-2 (machine 2) :7100 · :5701</text>
+    <rect x="363" y="320" width="234" height="44" rx="5" fill="#f0fff4" stroke="#38a169"/>
+    <text x="480" y="347" text-anchor="middle" font-size="12">datalake (local disk)</text>
+    <rect x="363" y="374" width="234" height="110" rx="5" fill="#fff5eb" stroke="#c05621"/>
+    <text x="480" y="396" text-anchor="middle" font-size="12" font-weight="600">member RAM</text>
+    <text x="480" y="416" text-anchor="middle" font-size="11">owns ~1/N of partitions</text>
+    <text x="480" y="434" text-anchor="middle" font-size="11">entry processors run here for</text>
+    <text x="480" y="452" text-anchor="middle" font-size="11">the terms this member owns</text>
+  </g>
+  <g>
+    <rect x="640" y="285" width="270" height="215" rx="8" fill="#ffffff" stroke="#2d3748"/>
+    <text x="775" y="307" text-anchor="middle" font-weight="600">worker-N (machine N) :7100 · :5701</text>
+    <rect x="658" y="320" width="234" height="44" rx="5" fill="#f0fff4" stroke="#38a169"/>
+    <text x="775" y="347" text-anchor="middle" font-size="12">datalake (local disk)</text>
+    <rect x="658" y="374" width="234" height="110" rx="5" fill="#fff5eb" stroke="#c05621"/>
+    <text x="775" y="400" text-anchor="middle" font-size="12" font-weight="600">member RAM</text>
+    <text x="775" y="420" text-anchor="middle" font-size="11">losing a member promotes its</text>
+    <text x="775" y="438" text-anchor="middle" font-size="11">backups and rebalances partitions</text>
+  </g>
+
+  <line x1="120" y1="164" x2="120" y2="281" stroke="#2b6cb0" stroke-width="2" marker-end="url(#blue)"/>
+  <text x="128" y="230" font-size="11" fill="#2b6cb0">search (internal)</text>
+  <line x1="300" y1="430" x2="359" y2="430" stroke="#c05621" stroke-width="2" marker-end="url(#orange)"/>
+  <line x1="300" y1="455" x2="359" y2="455" stroke="#2b6cb0" stroke-width="2" marker-start="url(#blue)"/>
+  <line x1="596" y1="430" x2="654" y2="430" stroke="#c05621" stroke-width="2" marker-end="url(#orange)"/>
+  <line x1="320" y1="340" x2="345" y2="340" stroke="#38a169" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <line x1="615" y1="340" x2="640" y2="340" stroke="#38a169" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <line x1="845" y1="164" x2="845" y2="281" stroke="#38a169" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="480" y="540" text-anchor="middle" font-size="11" fill="#c05621">update: the indexer groups a book's terms by partition and sends one AddPostings entry processor per partition to its owner; then it writes the metadata (publication point)</text>
+  <text x="480" y="558" text-anchor="middle" font-size="11" fill="#2b6cb0">query: getAll(query terms) fetches each posting list from the member that owns its partition; ranking runs on the worker that received the request</text>
+</svg>

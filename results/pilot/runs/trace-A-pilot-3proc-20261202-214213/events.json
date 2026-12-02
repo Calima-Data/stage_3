@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1446,
+    "at": 1796247733369,
+    "kind": "roles",
+    "worker_id": "local-w1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\"]}"
+  },
+  {
+    "id": 1447,
+    "at": 1796247733928,
+    "kind": "pool_leave",
+    "worker_id": "local-w1",
+    "book_id": null,
+    "token": null,
+    "detail": "not ready: search role not assigned"
+  },
+  {
+    "id": 1448,
+    "at": 1796247737027,
+    "kind": "roles",
+    "worker_id": "local-w1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  },
+  {
+    "id": 1449,
+    "at": 1796247737974,
+    "kind": "pool_join",
+    "worker_id": "local-w1",
+    "book_id": null,
+    "token": null,
+    "detail": "ready"
+  },
+  {
+    "id": 1450,
+    "at": 1796247745030,
+    "kind": "pool_leave",
+    "worker_id": "local-w3",
+    "book_id": null,
+    "token": null,
+    "detail": "2 failed checks"
+  },
+  {
+    "id": 1451,
+    "at": 1796247746036,
+    "kind": "dead",
+    "worker_id": "local-w3",
+    "book_id": null,
+    "token": null,
+    "detail": "3 failed checks"
+  },
+  {
+    "id": 1452,
+    "at": 1796247760168,
+    "kind": "alive",
+    "worker_id": "local-w3",
+    "book_id": null,
+    "token": null,
+    "detail": "health check passing"
+  },
+  {
+    "id": 1453,
+    "at": 1796247760168,
+    "kind": "pool_join",
+    "worker_id": "local-w3",
+    "book_id": null,
+    "token": null,
+    "detail": "ready"
+  },
+  {
+    "id": 1454,
+    "at": 1796247765890,
+    "kind": "roles",
+    "worker_id": "local-w1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  }
+]

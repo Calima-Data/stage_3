@@ -1,0 +1,47 @@
+{
+  "checked_at_ms": 1796249230845,
+  "unreachable_nodes": [],
+  "documents": {
+    "acknowledged": 400,
+    "with_all_2_copies": 345,
+    "under_replicated": 55,
+    "temporarily_inaccessible": 0,
+    "lost": 0,
+    "lost_ids": []
+  },
+  "index": {
+    "acknowledged_updates": 400,
+    "per_backend": {
+      "local-w1": {
+        "present": 400,
+        "missing": 0,
+        "wrong_word_count": 0
+      },
+      "local-w2": {
+        "present": 400,
+        "missing": 0,
+        "wrong_word_count": 0
+      },
+      "local-w3": {
+        "present": 400,
+        "missing": 0,
+        "wrong_word_count": 0
+      }
+    },
+    "books_missing_somewhere": 0,
+    "missing_ids": []
+  },
+  "tasks_not_indexed": {},
+  "events_since_start": {
+    "claim_ingest": 302,
+    "ingested": 300,
+    "claim_index": 302,
+    "indexed": 300,
+    "pool_leave": 1,
+    "dead": 1,
+    "released": 4,
+    "alive": 1,
+    "pool_join": 1
+  },
+  "no_data_loss_observed": true
+}

@@ -1,0 +1,249 @@
+{
+  "run_id": "chaos-one-node-B-pilot-3proc-20261202-215731",
+  "design": "B",
+  "label": "pilot-3proc",
+  "scenario": "one-node",
+  "fault_type": "controlled process stop of the worker (supervisor restart after DOWN_S)",
+  "victims": [
+    "local-w3"
+  ],
+  "victim_hosts": [
+    "http://127.0.0.1:7120"
+  ],
+  "concurrent_node_losses": 1,
+  "declared_tolerance": 1,
+  "limit_test": false,
+  "parameters": {
+    "before_s": 15,
+    "down_s": 20,
+    "after_s": 20,
+    "rate": 30,
+    "ingest_books": 300,
+    "base_books": 100
+  },
+  "timeline_ms": {
+    "load_start": 0,
+    "books_submitted": 13030,
+    "fault": 15030,
+    "victims_out_of_pool": 17919,
+    "victims_ready_again": 41195,
+    "pipeline_done": 61199
+  },
+  "availability": {
+    "before": {
+      "requests": 450,
+      "successful": 450,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 14.965,
+      "qps": 30.07,
+      "mean_ms": 3.47,
+      "p50_ms": 3.29,
+      "p95_ms": 4.97,
+      "p99_ms": 6.96,
+      "max_ms": 16.59,
+      "served_by": {
+        "local-w3": 150,
+        "local-w1": 150,
+        "local-w2": 150
+      }
+    },
+    "during": {
+      "requests": 786,
+      "successful": 153,
+      "errors": 633,
+      "timeouts": 0,
+      "window_s": 26.14,
+      "qps": 5.85,
+      "mean_ms": 239.14,
+      "p50_ms": 52.72,
+      "p95_ms": 1191.45,
+      "p99_ms": 1496.04,
+      "max_ms": 1645.09,
+      "served_by": {
+        "local-w3": 8,
+        "local-w1": 91,
+        "local-w2": 54
+      }
+    },
+    "after": {
+      "requests": 600,
+      "successful": 600,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 19.966,
+      "qps": 30.05,
+      "mean_ms": 3.45,
+      "p50_ms": 2.97,
+      "p95_ms": 5.67,
+      "p99_ms": 8.68,
+      "max_ms": 67.23,
+      "served_by": {
+        "local-w1": 211,
+        "local-w3": 210,
+        "local-w2": 179
+      }
+    },
+    "failed_requests_total": 633,
+    "seconds_with_no_successful_answer": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "longest_outage_s": 20,
+    "continuously_available": false,
+    "first_failure_after_fault_ms": 4131,
+    "last_failure_after_fault_ms": 25194,
+    "victim_serves_again_after_fault_ms": {
+      "local-w3": 26258
+    }
+  },
+  "detection_and_takeover": {
+    "detection": {
+      "local-w3": {
+        "pool_leave_after_ms": 2747,
+        "declared_dead_after_ms": 3752,
+        "alive_again_after_ms": 21939,
+        "pool_join_after_ms": 25971,
+        "gateway_stops_routing_after_ms": 1445
+      }
+    },
+    "tasks_taken_over": [
+      {
+        "new_worker": "local-w1",
+        "task": "ingest",
+        "released_after_fault_ms": 3752,
+        "book_id": 116,
+        "claimed_after_fault_ms": 3900
+      },
+      {
+        "new_worker": "local-w2",
+        "task": "ingest",
+        "released_after_fault_ms": 3752,
+        "book_id": 117,
+        "claimed_after_fault_ms": 3940
+      },
+      {
+        "new_worker": "local-w1",
+        "task": "index",
+        "released_after_fault_ms": 4778,
+        "book_id": 149,
+        "claimed_after_fault_ms": 4800
+      },
+      {
+        "new_worker": "local-w2",
+        "task": "index",
+        "released_after_fault_ms": 4779,
+        "book_id": 149,
+        "claimed_after_fault_ms": 4824
+      },
+      {
+        "new_worker": "local-w2",
+        "task": "index",
+        "released_after_fault_ms": 4778,
+        "book_id": 150,
+        "claimed_after_fault_ms": 4824
+      },
+      {
+        "new_worker": "local-w1",
+        "task": "ingest",
+        "released_after_fault_ms": 4779,
+        "book_id": 208,
+        "claimed_after_fault_ms": 4825
+      },
+      {
+        "new_worker": "local-w1",
+        "task": "ingest",
+        "released_after_fault_ms": 4779,
+        "book_id": 210,
+        "claimed_after_fault_ms": 4836
+      },
+      {
+        "new_worker": "local-w2",
+        "task": "ingest",
+        "released_after_fault_ms": 4778,
+        "book_id": 211,
+        "claimed_after_fault_ms": 4840
+      },
+      {
+        "new_worker": "local-w1",
+        "task": "index",
+        "released_after_fault_ms": 4779,
+        "book_id": 151,
+        "claimed_after_fault_ms": 4850
+      },
+      {
+        "new_worker": "local-w1",
+        "task": "ingest",
+        "released_after_fault_ms": 4778,
+        "book_id": 212,
+        "claimed_after_fault_ms": 4876
+      }
+    ],
+    "released_never_reclaimed": [],
+    "event_counts": {
+      "claim_ingest": 306,
+      "ingested": 300,
+      "claim_index": 304,
+      "indexed": 300,
+      "pool_leave": 3,
+      "dead": 3,
+      "released": 10,
+      "stale_completion": 8,
+      "alive": 3,
+      "pool_join": 3
+    }
+  },
+  "integrity": {
+    "tasks_not_indexed": {},
+    "documents": {
+      "acknowledged": 400,
+      "with_all_2_copies": 176,
+      "under_replicated": 224,
+      "temporarily_inaccessible": 0,
+      "lost": 0,
+      "lost_ids": []
+    },
+    "query_results_equal_reference": true,
+    "index": {
+      "acknowledged_updates": 400,
+      "per_backend": {
+        "local-w1": {
+          "missing": 0,
+          "present": 400,
+          "wrong_word_count": 0
+        },
+        "local-w2": {
+          "missing": 0,
+          "present": 400,
+          "wrong_word_count": 0
+        },
+        "local-w3": {
+          "missing": 0,
+          "present": 400,
+          "wrong_word_count": 0
+        }
+      },
+      "books_missing_somewhere": 0,
+      "missing_ids": []
+    },
+    "no_data_loss_observed": true
+  }
+}

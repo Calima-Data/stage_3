@@ -1,0 +1,217 @@
+{
+  "requests": [
+    {
+      "backend": "local-w3",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q0",
+      "status": 200
+    },
+    {
+      "backend": "local-w1",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q1",
+      "status": 200
+    },
+    {
+      "backend": "local-w2",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q2",
+      "status": 200
+    },
+    {
+      "backend": "local-w3",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q3",
+      "status": 200
+    },
+    {
+      "backend": "local-w1",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q4",
+      "status": 200
+    },
+    {
+      "backend": "local-w2",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q5",
+      "status": 200
+    },
+    {
+      "backend": "local-w3",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q6",
+      "status": 200
+    },
+    {
+      "backend": "local-w1",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q7",
+      "status": 200
+    },
+    {
+      "backend": "local-w2",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q8",
+      "status": 200
+    },
+    {
+      "backend": "local-w3",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q9",
+      "status": 200
+    },
+    {
+      "backend": "local-w1",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q10",
+      "status": 200
+    },
+    {
+      "backend": "local-w2",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q11",
+      "status": 200
+    },
+    {
+      "backend": "local-w3",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q12",
+      "status": 200
+    },
+    {
+      "backend": "local-w1",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q13",
+      "status": 200
+    },
+    {
+      "backend": "local-w2",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q14",
+      "status": 200
+    },
+    {
+      "backend": "local-w3",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q15",
+      "status": 200
+    },
+    {
+      "backend": "local-w1",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q16",
+      "status": 200
+    },
+    {
+      "backend": "local-w2",
+      "request_id": "matrix-A-pilot-3proc-20261202-214209-q17",
+      "status": 200
+    }
+  ],
+  "coordinator_evidence": {
+    "workers": [
+      {
+        "worker_id": "local-w1",
+        "host": "127.0.0.1",
+        "hostname": "LAPTOP-AJIV34T3",
+        "roles": [
+          "ingest",
+          "index",
+          "search"
+        ],
+        "ingest": {
+          "book_id": 9347729,
+          "task_token": "5b18f0d4-dd41-4e95-90f3-c138810d7973",
+          "at": 1796247730134,
+          "event_id": 1426
+        },
+        "index": {
+          "book_id": 9347729,
+          "task_token": "e2ce4469-c5b9-4a12-b6a7-75237781fbe3",
+          "at": 1796247730247,
+          "event_id": 1428
+        },
+        "search": {
+          "searches_served": 94369,
+          "request_id": "gw-34713-282658"
+        }
+      },
+      {
+        "worker_id": "local-w2",
+        "host": "127.0.0.1",
+        "hostname": "LAPTOP-AJIV34T3",
+        "roles": [
+          "ingest",
+          "index",
+          "search"
+        ],
+        "ingest": {
+          "book_id": 9347730,
+          "task_token": "bfddbc5a-2476-440f-8112-d56e8e4a728b",
+          "at": 1796247730507,
+          "event_id": 1433
+        },
+        "index": {
+          "book_id": 9347730,
+          "task_token": "f24e862e-6e10-4090-8d46-5a96f21f1a30",
+          "at": 1796247730643,
+          "event_id": 1435
+        },
+        "search": {
+          "searches_served": 94335,
+          "request_id": "gw-34713-282659"
+        }
+      },
+      {
+        "worker_id": "local-w3",
+        "host": "127.0.0.1",
+        "hostname": "LAPTOP-AJIV34T3",
+        "roles": [
+          "ingest",
+          "index",
+          "search"
+        ],
+        "ingest": {
+          "book_id": 9347731,
+          "task_token": "0ce5d8aa-ea54-48ac-90f1-c8d9e0d769cd",
+          "at": 1796247730808,
+          "event_id": 1440
+        },
+        "index": {
+          "book_id": 9347731,
+          "task_token": "f038f202-56a7-446c-8196-1920eef723ca",
+          "at": 1796247730847,
+          "event_id": 1442
+        },
+        "search": {
+          "searches_served": 94326,
+          "request_id": "gw-34713-282657"
+        }
+      }
+    ],
+    "generated_at": 1796247732130
+  },
+  "rows": [
+    {
+      "worker_id": "local-w1",
+      "book_id": 9347729,
+      "ingested_by": "local-w1",
+      "ingest_task_token": "5b18f0d4-dd41-4e95-90f3-c138810d7973",
+      "document_holders": "local-w1,local-w3",
+      "indexed_by": "local-w1",
+      "index_task_token": "e2ce4469-c5b9-4a12-b6a7-75237781fbe3",
+      "index_version": 356,
+      "seconds": 0.234
+    },
+    {
+      "worker_id": "local-w2",
+      "book_id": 9347730,
+      "ingested_by": "local-w2",
+      "ingest_task_token": "bfddbc5a-2476-440f-8112-d56e8e4a728b",
+      "document_holders": "local-w2,local-w1",
+      "indexed_by": "local-w2",
+      "index_task_token": "f24e862e-6e10-4090-8d46-5a96f21f1a30",
+      "index_version": 357,
+      "seconds": 0.44
+    },
+    {
+      "worker_id": "local-w3",
+      "book_id": 9347731,
+      "ingested_by": "local-w3",
+      "ingest_task_token": "0ce5d8aa-ea54-48ac-90f1-c8d9e0d769cd",
+      "document_holders": "local-w3,local-w2",
+      "indexed_by": "local-w3",
+      "index_task_token": "f038f202-56a7-446c-8196-1920eef723ca",
+      "index_version": 358,
+      "seconds": 0.219
+    }
+  ],
+  "first_request_by_backend": {
+    "local-w3": "matrix-A-pilot-3proc-20261202-214209-q0",
+    "local-w1": "matrix-A-pilot-3proc-20261202-214209-q1",
+    "local-w2": "matrix-A-pilot-3proc-20261202-214209-q2"
+  }
+}

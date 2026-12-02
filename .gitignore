@@ -1,0 +1,24 @@
+# Build output
+target/
+*.class
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Runtime data of every process (datalakes, indexes, coordinator database, gateway logs)
+data/
+
+# The benchmark corpus is downloaded with `tools.jar fetch-corpus` (see README); it is not committed.
+workload/corpus/
+
+# Python
+__pycache__/
+*.pyc
+
+# Lab package built by scripts/make_dist.py
+dist/
+
+# Assignment and course material (not part of the delivery)
+Contexto/

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2d3748"/>
+    </marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2b6cb0"/>
+    </marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c05621"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+  <text x="20" y="28" font-size="17" font-weight="600" fill="#1a202c">Design A: complete local index copies, fed by a versioned update log</text>
+
+  <!-- infrastructure -->
+  <rect x="20" y="48" width="920" height="150" rx="8" fill="#f7fafc" stroke="#a0aec0" stroke-dasharray="5 4"/>
+  <text x="32" y="68" font-size="12" fill="#4a5568">Infrastructure machine (supporting processes, not workers)</text>
+  <rect x="40" y="80" width="230" height="100" rx="6" fill="#ebf8ff" stroke="#2b6cb0"/>
+  <text x="155" y="102" text-anchor="middle" font-weight="600">Gateway :8080</text>
+  <text x="155" y="122" text-anchor="middle" font-size="12">public /search, /documents/{w}</text>
+  <text x="155" y="140" text-anchor="middle" font-size="12">round-robin over READY replicas</text>
+  <text x="155" y="158" text-anchor="middle" font-size="12">eject on failure, try up to 3</text>
+  <rect x="330" y="80" width="400" height="100" rx="6" fill="#fffaf0" stroke="#c05621"/>
+  <text x="530" y="102" text-anchor="middle" font-weight="600">Coordinator :7000</text>
+  <text x="530" y="122" text-anchor="middle" font-size="12">work queue: PENDING → INGESTED → INDEXED (claims, tokens, leases)</text>
+  <text x="530" y="140" text-anchor="middle" font-size="12">registry + health checks every 1 s (ready pool)</text>
+  <text x="530" y="160" text-anchor="middle" font-size="12" font-weight="600" fill="#c05621">index log: v1, v2, … vN (one update per book)</text>
+  <rect x="770" y="80" width="150" height="100" rx="6" fill="#f0fff4" stroke="#38a169"/>
+  <text x="845" y="110" text-anchor="middle" font-weight="600">Gutenberg</text>
+  <text x="845" y="128" text-anchor="middle" font-weight="600">stand-in :7900</text>
+  <text x="845" y="150" text-anchor="middle" font-size="12">fixed corpus</text>
+  <line x1="270" y1="130" x2="330" y2="130" stroke="#2d3748" marker-end="url(#arrow)"/>
+  <text x="300" y="122" text-anchor="middle" font-size="10" fill="#4a5568">pool</text>
+
+  <!-- workers -->
+  <g>
+    <rect x="40" y="300" width="270" height="200" rx="8" fill="#ffffff" stroke="#2d3748"/>
+    <text x="175" y="322" text-anchor="middle" font-weight="600">worker-1 (machine 1) :7100</text>
+    <text x="175" y="340" text-anchor="middle" font-size="12" fill="#4a5568">roles: ingest, index, search · supervisor</text>
+    <rect x="58" y="352" width="234" height="56" rx="5" fill="#f0fff4" stroke="#38a169"/>
+    <text x="175" y="374" text-anchor="middle" font-size="12">datalake (local disk)</text>
+    <text x="175" y="392" text-anchor="middle" font-size="11" fill="#4a5568">&lt;id&gt;/&lt;sha256&gt;.body.txt · 2 copies per book</text>
+    <rect x="58" y="420" width="234" height="62" rx="5" fill="#ebf8ff" stroke="#2b6cb0"/>
+    <text x="175" y="443" text-anchor="middle" font-size="12" font-weight="600">full SQLite index, version v</text>
+    <text x="175" y="462" text-anchor="middle" font-size="11" fill="#4a5568">applies log batches in one transaction</text>
+  </g>
+  <g>
+    <rect x="345" y="300" width="270" height="200" rx="8" fill="#ffffff" stroke="#2d3748"/>
+    <text x="480" y="322" text-anchor="middle" font-weight="600">worker-2 (machine 2) :7100</text>
+    <text x="480" y="340" text-anchor="middle" font-size="12" fill="#4a5568">roles: ingest, index, search · supervisor</text>
+    <rect x="363" y="352" width="234" height="56" rx="5" fill="#f0fff4" stroke="#38a169"/>
+    <text x="480" y="374" text-anchor="middle" font-size="12">datalake (local disk)</text>
+    <text x="480" y="392" text-anchor="middle" font-size="11" fill="#4a5568">copies received from peers</text>
+    <rect x="363" y="420" width="234" height="62" rx="5" fill="#ebf8ff" stroke="#2b6cb0"/>
+    <text x="480" y="443" text-anchor="middle" font-size="12" font-weight="600">full SQLite index, version v'</text>
+    <text x="480" y="462" text-anchor="middle" font-size="11" fill="#4a5568">ready if no update older than 5 s is missing</text>
+  </g>
+  <g>
+    <rect x="650" y="300" width="270" height="200" rx="8" fill="#ffffff" stroke="#2d3748"/>
+    <text x="785" y="322" text-anchor="middle" font-weight="600">worker-N (machine N) :7100</text>
+    <text x="785" y="340" text-anchor="middle" font-size="12" fill="#4a5568">same software, any role</text>
+    <rect x="668" y="352" width="234" height="56" rx="5" fill="#f0fff4" stroke="#38a169"/>
+    <text x="785" y="380" text-anchor="middle" font-size="12">datalake (local disk)</text>
+    <rect x="668" y="420" width="234" height="62" rx="5" fill="#ebf8ff" stroke="#2b6cb0"/>
+    <text x="785" y="455" text-anchor="middle" font-size="12" font-weight="600">full SQLite index copy</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="120" y1="180" x2="120" y2="296" stroke="#2b6cb0" stroke-width="2" marker-end="url(#blue)"/>
+  <line x1="180" y1="180" x2="440" y2="296" stroke="#2b6cb0" stroke-width="2" marker-end="url(#blue)"/>
+  <text x="128" y="250" font-size="11" fill="#2b6cb0">search (internal)</text>
+  <line x1="400" y1="182" x2="230" y2="296" stroke="#c05621" stroke-width="2" marker-start="url(#orange)" stroke-dasharray="6 3"/>
+  <text x="250" y="232" font-size="11" fill="#c05621" transform="rotate(-34 250 232)">indexer appends update → v+1</text>
+  <line x1="560" y1="182" x2="560" y2="296" stroke="#c05621" stroke-width="2" marker-end="url(#orange)"/>
+  <text x="568" y="240" font-size="11" fill="#c05621">replicas pull the log in order</text>
+  <line x1="680" y1="182" x2="760" y2="296" stroke="#c05621" stroke-width="2" marker-end="url(#orange)"/>
+  <line x1="845" y1="180" x2="845" y2="296" stroke="#38a169" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="852" y="240" font-size="11" fill="#2f855a">download</text>
+  <line x1="310" y1="380" x2="345" y2="380" stroke="#38a169" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <line x1="615" y1="380" x2="650" y2="380" stroke="#38a169" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+  <text x="480" y="525" text-anchor="middle" font-size="11" fill="#2f855a">documents copied to a peer at ingestion and read over HTTP by any indexer (GET /internal/docs/{id}?sha=)</text>
+  <text x="480" y="545" text-anchor="middle" font-size="11" fill="#4a5568">Index: N full copies (one per search replica). Visibility: a replica includes exactly the updates up to its version.</text>
+</svg>
