@@ -249,6 +249,9 @@ of the `-DCONFIG=` file, in that order of precedence. The files in `deploy/desig
 
 ## Results and run IDs
 
+New runs are written to `results/runs/` (created by the lab tool the first time it runs); the runs of
+this delivery are in `results/lab/` and `results/pilot/`, with the same layout:
+
 ```
 results/
   runs/index.csv                 one line per run: run_id, kind, design, label, hosts, processes, file
@@ -265,8 +268,8 @@ A run ID is `<kind>-<design>-<label>-<date>-<time>`, for example `bench-A-4nodes
 **The report's results are in `results/lab/`**, from the lab session of 11 December 2026 (four lab PCs as
 workers): `results/lab/runs/` (22 runs and `index.csv`), `results/lab/figures/` (charts, `tables.md`,
 `runs_used.csv`, drawn with `python scripts/plot_results.py --results results/lab`) and
-`results/lab/driver-logs/`. The per-request logs of the benchmarks (`search_requests.csv`, 26–48 MB each)
-are stored gzipped; no script reads them.
+`results/lab/driver-logs/`. The per-request logs of the benchmarks (`search_requests.csv`, 12–48 MB each)
+are stored gzipped, in both `results/lab/` and `results/pilot/`; no script reads them.
 
 Runs under `results/pilot/` were made on one laptop (several worker processes on one computer). They
 validate the tooling and are **process scaling**, not cluster results.
