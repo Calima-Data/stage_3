@@ -1,0 +1,57 @@
+{
+  "checked_at_ms": 1796997506213,
+  "unreachable_nodes": [],
+  "documents": {
+    "acknowledged": 450,
+    "with_all_2_copies": 441,
+    "under_replicated": 9,
+    "temporarily_inaccessible": 0,
+    "lost": 0,
+    "lost_ids": []
+  },
+  "index": {
+    "acknowledged_updates": 450,
+    "per_backend": {
+      "pc1": {
+        "wrong_word_count": 0,
+        "present": 450,
+        "missing": 0
+      },
+      "pc2": {
+        "wrong_word_count": 0,
+        "present": 450,
+        "missing": 0
+      },
+      "pc3": {
+        "wrong_word_count": 0,
+        "present": 450,
+        "missing": 0
+      },
+      "pc4": {
+        "wrong_word_count": 0,
+        "present": 450,
+        "missing": 0
+      }
+    },
+    "books_missing_somewhere": 0,
+    "missing_ids": []
+  },
+  "tasks_not_indexed": {},
+  "events_since_start": {
+    "reset": 1,
+    "claim_ingest": 454,
+    "ingested": 450,
+    "claim_index": 914,
+    "indexed": 900,
+    "pool_leave": 2,
+    "dead": 2,
+    "released": 8,
+    "retry": 10,
+    "alive": 2,
+    "pool_join": 2,
+    "requeue_index": 1
+  },
+  "no_data_loss_observed": true,
+  "query_results_equal_reference": true,
+  "recovery_seconds": 18.063
+}

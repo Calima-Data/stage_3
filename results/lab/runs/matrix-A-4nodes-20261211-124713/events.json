@@ -1,0 +1,506 @@
+[
+  {
+    "id": 1,
+    "at": 1796993092611,
+    "kind": "registered",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "url http://10.22.146.87:7100, roles [ingest, index, search]"
+  },
+  {
+    "id": 2,
+    "at": 1796993093344,
+    "kind": "alive",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "health check passing"
+  },
+  {
+    "id": 3,
+    "at": 1796993093344,
+    "kind": "pool_join",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "ready"
+  },
+  {
+    "id": 4,
+    "at": 1796993127602,
+    "kind": "pool_leave",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "2 failed checks"
+  },
+  {
+    "id": 5,
+    "at": 1796993128610,
+    "kind": "dead",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "3 failed checks"
+  },
+  {
+    "id": 6,
+    "at": 1796993130639,
+    "kind": "alive",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "health check passing"
+  },
+  {
+    "id": 7,
+    "at": 1796993130639,
+    "kind": "pool_join",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "ready"
+  },
+  {
+    "id": 8,
+    "at": 1796993141724,
+    "kind": "pool_leave",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "2 failed checks"
+  },
+  {
+    "id": 9,
+    "at": 1796993142728,
+    "kind": "dead",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "3 failed checks"
+  },
+  {
+    "id": 10,
+    "at": 1796993148760,
+    "kind": "registered",
+    "worker_id": "pc3",
+    "book_id": null,
+    "token": null,
+    "detail": "url http://10.22.146.80:7100, roles [ingest, index, search]"
+  },
+  {
+    "id": 11,
+    "at": 1796993148791,
+    "kind": "alive",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "health check passing"
+  },
+  {
+    "id": 12,
+    "at": 1796993148791,
+    "kind": "pool_join",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "ready"
+  },
+  {
+    "id": 13,
+    "at": 1796993148791,
+    "kind": "alive",
+    "worker_id": "pc3",
+    "book_id": null,
+    "token": null,
+    "detail": "health check passing"
+  },
+  {
+    "id": 14,
+    "at": 1796993149807,
+    "kind": "pool_join",
+    "worker_id": "pc3",
+    "book_id": null,
+    "token": null,
+    "detail": "ready"
+  },
+  {
+    "id": 15,
+    "at": 1796993207953,
+    "kind": "registered",
+    "worker_id": "pc2",
+    "book_id": null,
+    "token": null,
+    "detail": "url http://10.22.146.91:7100, roles [ingest, index, search]"
+  },
+  {
+    "id": 16,
+    "at": 1796993208287,
+    "kind": "alive",
+    "worker_id": "pc2",
+    "book_id": null,
+    "token": null,
+    "detail": "health check passing"
+  },
+  {
+    "id": 17,
+    "at": 1796993208287,
+    "kind": "pool_join",
+    "worker_id": "pc2",
+    "book_id": null,
+    "token": null,
+    "detail": "ready"
+  },
+  {
+    "id": 18,
+    "at": 1796993211306,
+    "kind": "registered",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "url http://10.22.146.90:7100, roles [ingest, index, search]"
+  },
+  {
+    "id": 19,
+    "at": 1796993212312,
+    "kind": "alive",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "health check passing"
+  },
+  {
+    "id": 20,
+    "at": 1796993212312,
+    "kind": "pool_join",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "ready"
+  },
+  {
+    "id": 21,
+    "at": 1796993234054,
+    "kind": "roles",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  },
+  {
+    "id": 22,
+    "at": 1796993234083,
+    "kind": "roles",
+    "worker_id": "pc2",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 23,
+    "at": 1796993234095,
+    "kind": "roles",
+    "worker_id": "pc3",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 24,
+    "at": 1796993234106,
+    "kind": "roles",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 25,
+    "at": 1796993234133,
+    "kind": "claim_ingest",
+    "worker_id": "pc1",
+    "book_id": 9293234,
+    "token": "bede3c3b-7826-4cdc-bfd1-e787246dd53b",
+    "detail": "attempt 1"
+  },
+  {
+    "id": 26,
+    "at": 1796993234172,
+    "kind": "ingested",
+    "worker_id": "pc1",
+    "book_id": 9293234,
+    "token": "bede3c3b-7826-4cdc-bfd1-e787246dd53b",
+    "detail": "holders pc1,pc2"
+  },
+  {
+    "id": 27,
+    "at": 1796993234348,
+    "kind": "claim_index",
+    "worker_id": "pc1",
+    "book_id": 9293234,
+    "token": "7919a503-44ef-447a-a7c8-09bb2064ca43",
+    "detail": "attempt 1"
+  },
+  {
+    "id": 28,
+    "at": 1796993234366,
+    "kind": "indexed",
+    "worker_id": "pc1",
+    "book_id": 9293234,
+    "token": "7919a503-44ef-447a-a7c8-09bb2064ca43",
+    "detail": "version 1, postings 19"
+  },
+  {
+    "id": 29,
+    "at": 1796993234485,
+    "kind": "roles",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 30,
+    "at": 1796993234503,
+    "kind": "roles",
+    "worker_id": "pc2",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  },
+  {
+    "id": 31,
+    "at": 1796993234513,
+    "kind": "roles",
+    "worker_id": "pc3",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 32,
+    "at": 1796993234527,
+    "kind": "roles",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 33,
+    "at": 1796993234668,
+    "kind": "claim_ingest",
+    "worker_id": "pc2",
+    "book_id": 9293235,
+    "token": "996cb950-177b-478a-810a-ebac37e89bdf",
+    "detail": "attempt 1"
+  },
+  {
+    "id": 34,
+    "at": 1796993234700,
+    "kind": "ingested",
+    "worker_id": "pc2",
+    "book_id": 9293235,
+    "token": "996cb950-177b-478a-810a-ebac37e89bdf",
+    "detail": "holders pc2,pc3"
+  },
+  {
+    "id": 35,
+    "at": 1796993234881,
+    "kind": "claim_index",
+    "worker_id": "pc2",
+    "book_id": 9293235,
+    "token": "4229f24b-124d-4579-a12f-da9e631697ba",
+    "detail": "attempt 1"
+  },
+  {
+    "id": 36,
+    "at": 1796993234903,
+    "kind": "indexed",
+    "worker_id": "pc2",
+    "book_id": 9293235,
+    "token": "4229f24b-124d-4579-a12f-da9e631697ba",
+    "detail": "version 2, postings 19"
+  },
+  {
+    "id": 37,
+    "at": 1796993234988,
+    "kind": "roles",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 38,
+    "at": 1796993235008,
+    "kind": "roles",
+    "worker_id": "pc2",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 39,
+    "at": 1796993235010,
+    "kind": "roles",
+    "worker_id": "pc3",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  },
+  {
+    "id": 40,
+    "at": 1796993235039,
+    "kind": "roles",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 41,
+    "at": 1796993235219,
+    "kind": "claim_ingest",
+    "worker_id": "pc3",
+    "book_id": 9293236,
+    "token": "8f8c5d22-490a-466d-8a8e-e03a199e9a69",
+    "detail": "attempt 1"
+  },
+  {
+    "id": 42,
+    "at": 1796993235270,
+    "kind": "ingested",
+    "worker_id": "pc3",
+    "book_id": 9293236,
+    "token": "8f8c5d22-490a-466d-8a8e-e03a199e9a69",
+    "detail": "holders pc3,pc4"
+  },
+  {
+    "id": 43,
+    "at": 1796993235427,
+    "kind": "claim_index",
+    "worker_id": "pc3",
+    "book_id": 9293236,
+    "token": "c0e198ff-40a0-43b5-919b-94fa1111e6fd",
+    "detail": "attempt 1"
+  },
+  {
+    "id": 44,
+    "at": 1796993235459,
+    "kind": "indexed",
+    "worker_id": "pc3",
+    "book_id": 9293236,
+    "token": "c0e198ff-40a0-43b5-919b-94fa1111e6fd",
+    "detail": "version 3, postings 19"
+  },
+  {
+    "id": 45,
+    "at": 1796993235497,
+    "kind": "roles",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 46,
+    "at": 1796993235505,
+    "kind": "roles",
+    "worker_id": "pc2",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 47,
+    "at": 1796993235514,
+    "kind": "roles",
+    "worker_id": "pc3",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"search\"]}"
+  },
+  {
+    "id": 48,
+    "at": 1796993235523,
+    "kind": "roles",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  },
+  {
+    "id": 49,
+    "at": 1796993235614,
+    "kind": "claim_ingest",
+    "worker_id": "pc4",
+    "book_id": 9293237,
+    "token": "e906d0e0-b874-4691-8e17-8e16ac471c1b",
+    "detail": "attempt 1"
+  },
+  {
+    "id": 50,
+    "at": 1796993235647,
+    "kind": "ingested",
+    "worker_id": "pc4",
+    "book_id": 9293237,
+    "token": "e906d0e0-b874-4691-8e17-8e16ac471c1b",
+    "detail": "holders pc4,pc1"
+  },
+  {
+    "id": 51,
+    "at": 1796993235753,
+    "kind": "claim_index",
+    "worker_id": "pc4",
+    "book_id": 9293237,
+    "token": "c547690c-e855-43d0-90ad-9225bcacccc7",
+    "detail": "attempt 1"
+  },
+  {
+    "id": 52,
+    "at": 1796993235771,
+    "kind": "indexed",
+    "worker_id": "pc4",
+    "book_id": 9293237,
+    "token": "c547690c-e855-43d0-90ad-9225bcacccc7",
+    "detail": "version 4, postings 19"
+  },
+  {
+    "id": 53,
+    "at": 1796993235882,
+    "kind": "roles",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  },
+  {
+    "id": 54,
+    "at": 1796993235896,
+    "kind": "roles",
+    "worker_id": "pc2",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  },
+  {
+    "id": 55,
+    "at": 1796993235908,
+    "kind": "roles",
+    "worker_id": "pc3",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  },
+  {
+    "id": 56,
+    "at": 1796993235920,
+    "kind": "roles",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  }
+]

@@ -1,0 +1,163 @@
+{
+  "run_id": "chaos-one-node-A-video-20261211-132335",
+  "design": "A",
+  "label": "video",
+  "scenario": "one-node",
+  "fault_type": "manual network disconnection",
+  "victims": [
+    "pc4"
+  ],
+  "victim_hosts": [
+    "http://10.22.146.90:7100"
+  ],
+  "concurrent_node_losses": 1,
+  "declared_tolerance": 1,
+  "limit_test": false,
+  "parameters": {
+    "ingest_books": 300,
+    "rate": 40,
+    "after_s": 30,
+    "down_s": 40,
+    "before_s": 20,
+    "base_books": 150
+  },
+  "timeline_ms": {
+    "load_start": 0,
+    "books_submitted": 18031,
+    "fault": 87999,
+    "reconnected": 175881,
+    "victims_out_of_pool": 175888,
+    "victims_ready_again": 176495,
+    "pipeline_done": 206498
+  },
+  "availability": {
+    "before": {
+      "requests": 3520,
+      "successful": 3518,
+      "errors": 0,
+      "timeouts": 2,
+      "window_s": 87.974,
+      "qps": 39.99,
+      "mean_ms": 13.64,
+      "p50_ms": 3.73,
+      "p95_ms": 5.56,
+      "p99_ms": 23.49,
+      "max_ms": 2429.24,
+      "served_by": {
+        "pc1": 868,
+        "pc2": 905,
+        "pc3": 904,
+        "pc4": 841
+      }
+    },
+    "during": {
+      "requests": 3540,
+      "successful": 3540,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 88.475,
+      "qps": 40.01,
+      "mean_ms": 3.68,
+      "p50_ms": 3.58,
+      "p95_ms": 4.92,
+      "p99_ms": 5.91,
+      "max_ms": 24.9,
+      "served_by": {
+        "pc1": 1180,
+        "pc2": 1180,
+        "pc3": 1180
+      }
+    },
+    "after": {
+      "requests": 1200,
+      "successful": 1200,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 29.975,
+      "qps": 40.03,
+      "mean_ms": 3.59,
+      "p50_ms": 3.47,
+      "p95_ms": 4.8,
+      "p99_ms": 6.89,
+      "max_ms": 22.19,
+      "served_by": {
+        "pc1": 301,
+        "pc2": 301,
+        "pc3": 301,
+        "pc4": 297
+      }
+    },
+    "failed_requests_total": 2,
+    "seconds_with_no_successful_answer": [],
+    "longest_outage_s": 0,
+    "continuously_available": false,
+    "first_failure_after_fault_ms": null,
+    "last_failure_after_fault_ms": -4708,
+    "victim_serves_again_after_fault_ms": {
+      "pc4": 88892
+    }
+  },
+  "detection_and_takeover": {
+    "detection": {
+      "pc4": {
+        "pool_leave_after_ms": null,
+        "declared_dead_after_ms": null,
+        "alive_again_after_ms": 88318,
+        "pool_join_after_ms": 88318,
+        "gateway_stops_routing_after_ms": 195
+      }
+    },
+    "tasks_taken_over": [],
+    "released_never_reclaimed": [],
+    "event_counts": {
+      "claim_ingest": 300,
+      "ingested": 300,
+      "claim_index": 300,
+      "indexed": 300,
+      "pool_leave": 2,
+      "pool_join": 2,
+      "dead": 1,
+      "alive": 1
+    }
+  },
+  "integrity": {
+    "index": {
+      "acknowledged_updates": 450,
+      "per_backend": {
+        "pc1": {
+          "missing": 0,
+          "wrong_word_count": 0,
+          "present": 450
+        },
+        "pc2": {
+          "missing": 0,
+          "wrong_word_count": 0,
+          "present": 450
+        },
+        "pc3": {
+          "missing": 0,
+          "wrong_word_count": 0,
+          "present": 450
+        },
+        "pc4": {
+          "missing": 0,
+          "wrong_word_count": 0,
+          "present": 450
+        }
+      },
+      "books_missing_somewhere": 0,
+      "missing_ids": []
+    },
+    "query_results_equal_reference": true,
+    "documents": {
+      "acknowledged": 450,
+      "with_all_2_copies": 450,
+      "under_replicated": 0,
+      "temporarily_inaccessible": 0,
+      "lost": 0,
+      "lost_ids": []
+    },
+    "tasks_not_indexed": {},
+    "no_data_loss_observed": true
+  }
+}

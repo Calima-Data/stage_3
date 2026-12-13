@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1814,
+    "at": 1796996262186,
+    "kind": "roles",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\"]}"
+  },
+  {
+    "id": 1815,
+    "at": 1796996262681,
+    "kind": "pool_leave",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "not ready: search role not assigned"
+  },
+  {
+    "id": 1816,
+    "at": 1796996265823,
+    "kind": "roles",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  },
+  {
+    "id": 1817,
+    "at": 1796996266712,
+    "kind": "pool_join",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "ready"
+  },
+  {
+    "id": 1818,
+    "at": 1796996273774,
+    "kind": "pool_leave",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "2 failed checks"
+  },
+  {
+    "id": 1819,
+    "at": 1796996274783,
+    "kind": "dead",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "3 failed checks"
+  },
+  {
+    "id": 1820,
+    "at": 1796996300982,
+    "kind": "alive",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "health check passing"
+  },
+  {
+    "id": 1821,
+    "at": 1796996303998,
+    "kind": "pool_join",
+    "worker_id": "pc4",
+    "book_id": null,
+    "token": null,
+    "detail": "ready"
+  },
+  {
+    "id": 1822,
+    "at": 1796996309578,
+    "kind": "roles",
+    "worker_id": "pc1",
+    "book_id": null,
+    "token": null,
+    "detail": "{\"roles\":[\"ingest\",\"index\",\"search\"]}"
+  }
+]

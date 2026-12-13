@@ -1,0 +1,664 @@
+[13:37:41] 4 workers ready
+
+=================== [13:37:41] DESIGN B: trace ===================
+Run trace-B-4nodes-20261211-133742 -> results\runs\trace-B-4nodes-20261211-133742
+# Discovery and routing trace, run trace-B-4nodes-20261211-133742
+
+Search traffic at 20 requests/s through the gateway during the whole trace. Times are in milliseconds from the step's action.
+
+- **join**: {gateway_routes_after_ms=1173, worker=pc1, first_request_served_after_ms=1294, registry_ready_after_ms=925, search_role_assigned_at=1796996265820}
+- **leave**: {registry_removed_after_ms=2204, worker=pc4, last_request_served_ms_before_stop=-131, gateway_stops_routing_after_ms=2208, stopped_at=1796996272130}
+- **recover**: {gateway_routes_after_ms=32180, worker=pc4, first_request_served_after_ms=32428, registry_ready_after_ms=31932, planned_restart_after_ms=20000}
+
+Requests: {requests=949, successful=947, errors=0, timeouts=2, window_s=47.447, qps=19.96, mean_ms=77.27, p50_ms=5.51, p95_ms=12.13, p99_ms=2784.37, max_ms=4832.94, served_by={pc2=276, pc3=307, pc4=85, pc1=279}}
+
+[13:38:31] 4 workers ready
+
+=================== [13:38:31] DESIGN B: bench 4 nodes ===================
+Run bench-B-4nodes-20261211-133831 -> results\runs\bench-B-4nodes-20261211-133831
+Resetting the cluster ...
+Pipeline: ingesting and indexing books 1..300 ...
+  {books=300, ingested=300, indexed=300, failed=0, ingestion_completion_s=4.13, ingestion_docs_per_s=72.66, indexing_completion_s=4.25, indexing_docs_per_s=70.64, indexing_postings_per_s=535270, end_to_end_s=4.32, ingested_by={pc4=76, pc1=78, pc2=82, pc3=64}, indexed_by={pc4=74, pc3=61, pc1=73, pc2=92}}
+Equivalence with the reference: {pc1=99/99, pc2=99/99, pc3=99/99, pc4=99/99}
+Search c=4 rep 1: 2332.0 qps, mean 1.71 ms, p95 2.09 ms, errors 0
+Search c=4 rep 2: 2444.75 qps, mean 1.63 ms, p95 2.04 ms, errors 0
+Search c=4 rep 3: 2473.85 qps, mean 1.61 ms, p95 2.03 ms, errors 0
+Search c=16 rep 1: 8347.5 qps, mean 1.91 ms, p95 2.28 ms, errors 0
+Search c=16 rep 2: 8184.4 qps, mean 1.95 ms, p95 2.38 ms, errors 0
+Search c=16 rep 3: 8195.5 qps, mean 1.95 ms, p95 2.38 ms, errors 0
+Mixed: search with 16 clients while indexing 200 more books ...
+  {clients=16, search_while_indexing={requests=5414, successful=5414, errors=0, timeouts=0, window_s=3.291, qps=1645.09, mean_ms=9.22, p50_ms=4.17, p95_ms=29.06, p99_ms=54.38, max_ms=257.31, served_by={pc1=1354, pc2=1354, pc3=1353, pc4=1353}}, indexing_under_search_load={books=200, ingested=200, indexed=200, failed=0, ingestion_completion_s=3.11, ingestion_docs_per_s=64.23, indexing_completion_s=3.23, indexing_docs_per_s=62.0, indexing_postings_per_s=478786, end_to_end_s=3.28, ingested_by={pc4=59, pc2=57, pc1=36, pc3=48}, indexed_by={pc1=35, pc4=59, pc3=40, pc2=66}}, duration_s=4.189, search_qps_change_vs_idle_pct=-80.04, search_p95_idle_ms=2.35}
+Freshness: {max_ms=45.0, mean_submit_to_ack_ms=129.0, mean_ms=27.6, markers=5}
+# Benchmark bench-B-4nodes-20261211-133831
+
+Design **B**, configuration `4nodes`: 4 physical host(s) with workers, 4 worker process(es).
+
+## Pipeline
+
+| Measure | Value |
+|---|---|
+| books | 300 |
+| ingested | 300 |
+| indexed | 300 |
+| failed | 0 |
+| ingestion_docs_per_s | 72.66 |
+| ingestion_completion_s | 4.13 |
+| indexing_docs_per_s | 70.64 |
+| indexing_postings_per_s | 535270 |
+| indexing_completion_s | 4.25 |
+| end_to_end_s | 4.32 |
+
+Replica catch-up after the last update: 36 ms. Equivalence with the reference: {all_equal=true, matching_per_backend={pc1=99/99, pc2=99/99, pc3=99/99, pc4=99/99}}.
+
+## Search on an idle cluster (mean of repetitions, ± sd)
+
+| Clients | qps | mean ms | p95 ms | max ms | errors | timeouts |
+|---|---|---|---|---|---|---|
+| 4 | 2416.87 ± 74.92 | 1.65 ± 0.05 | 2.05 ± 0.03 | 33.05 | 0 | 0 |
+| 16 | 8242.47 ± 91.13 | 1.94 ± 0.02 | 2.35 ± 0.06 | 46.32 | 0 | 0 |
+
+## Search while indexing
+
+{clients=16, search_while_indexing={requests=5414, successful=5414, errors=0, timeouts=0, window_s=3.291, qps=1645.09, mean_ms=9.22, p50_ms=4.17, p95_ms=29.06, p99_ms=54.38, max_ms=257.31, served_by={pc1=1354, pc2=1354, pc3=1353, pc4=1353}}, indexing_under_search_load={books=200, ingested=200, indexed=200, failed=0, ingestion_completion_s=3.11, ingestion_docs_per_s=64.23, indexing_completion_s=3.23, indexing_docs_per_s=62.0, indexing_postings_per_s=478786, end_to_end_s=3.28, ingested_by={pc4=59, pc2=57, pc1=36, pc3=48}, indexed_by={pc1=35, pc4=59, pc3=40, pc2=66}}, duration_s=4.189, search_qps_change_vs_idle_pct=-80.04, search_p95_idle_ms=2.35}
+
+## Index freshness
+
+{max_ms=45.0, mean_submit_to_ack_ms=129.0, mean_ms=27.6, markers=5}
+
+## Resources per phase and node
+
+| Phase | Node | mean process CPU | mean host CPU | max heap MB | net rx MB/s | net tx MB/s | docs MB | index MB |
+|---|---|---|---|---|---|---|---|---|
+| setup | pc1 | 0.0 | 0.02 | 233 | 0.0 | 0.0 | 163.02 | 23.79 |
+| setup | pc2 | 0.0 | 0.03 | 192 | 0.0 | 0.0 | 178.74 | 23.88 |
+| setup | pc3 | 0.0 | 0.02 | 220 | 0.0 | 0.0 | 141.72 | 23.84 |
+| setup | pc4 | 0.02 | 0.07 | 97 | 0.0 | 0.0 | 114.5 | 23.59 |
+| setup | coordinator | 0.01 | 0.13 | 72 | 0.0 | 0.0 | 0.0 | 0.0 |
+| setup | gateway | 0.01 | 0.11 | 97 | 0.0 | 0.0 | 0.0 | 0.0 |
+| pipeline | pc1 | 0.22 | 0.36 | 382 | 167.52 | 113.61 | 0.0 | 7.73 |
+| pipeline | pc2 | 0.1 | 0.17 | 323 | 80.29 | 58.77 | 0.0 | 7.96 |
+| pipeline | pc3 | 0.24 | 0.4 | 440 | 244.1 | 150.04 | 0.54 | 7.76 |
+| pipeline | pc4 | 0.32 | 0.42 | 378 | 202.45 | 166.04 | 114.5 | 11.24 |
+| pipeline | coordinator | 0.02 | 0.1 | 116 | 4.27 | 292.35 | 0.0 | 0.0 |
+| pipeline | gateway | 0.0 | 0.11 | 97 | 4.26 | 290.7 | 0.0 | 0.0 |
+| catch-up | pc1 | 0.51 | 0.78 | 448 | 585.21 | 451.07 | 97.11 | 15.96 |
+| catch-up | pc2 | 0.21 | 0.21 | 312 | 0.0 | 0.0 | 0.0 | 16.35 |
+| catch-up | pc3 | 0.49 | 0.75 | 388 | 470.47 | 368.0 | 0.54 | 15.98 |
+| catch-up | pc4 | 0.34 | 0.5 | 301 | 606.17 | 461.37 | 86.06 | 18.83 |
+| catch-up | coordinator | 0.01 | 0.1 | 130 | 5.64 | 226.42 | 0.0 | 0.0 |
+| catch-up | gateway | 0.0 | 0.1 | 97 | 5.65 | 231.32 | 0.0 | 0.0 |
+| search-c4-r1 | pc1 | 0.07 | 0.13 | 558 | 13.41 | 19.27 | 97.11 | 19.15 |
+| search-c4-r1 | pc2 | 0.04 | 0.08 | 518 | -169.38 | 19.64 | 103.17 | 19.2 |
+| search-c4-r1 | pc3 | 0.07 | 0.13 | 524 | 10.12 | 15.18 | 98.33 | 19.18 |
+| search-c4-r1 | pc4 | 0.05 | 0.1 | 321 | 9.71 | 18.05 | 101.62 | 18.97 |
+| search-c4-r1 | coordinator | 0.01 | 0.17 | 144 | 29.17 | 2.71 | 0.0 | 0.0 |
+| search-c4-r1 | gateway | 0.07 | 0.17 | 165 | 29.17 | 2.71 | 0.0 | 0.0 |
+| search-c4-r2 | pc1 | 0.06 | 0.1 | 561 | 12.39 | 19.17 | 97.11 | 19.15 |
+| search-c4-r2 | pc2 | 0.03 | 0.05 | 555 | 10.41 | 21.76 | 103.17 | 19.2 |
+| search-c4-r2 | pc3 | 0.04 | 0.09 | 513 | 10.45 | 15.71 | 98.33 | 19.18 |
+| search-c4-r2 | pc4 | 0.03 | 0.06 | 340 | 11.02 | 20.53 | 101.62 | 18.97 |
+| search-c4-r2 | coordinator | 0.01 | 0.15 | 129 | -146.74 | 2.97 | 0.0 | 0.0 |
+| search-c4-r2 | gateway | 0.06 | 0.15 | 169 | -146.74 | 2.97 | 0.0 | 0.0 |
+| search-c4-r3 | pc1 | 0.06 | 0.11 | 564 | 13.06 | 20.12 | 97.11 | 19.15 |
+| search-c4-r3 | pc2 | 0.03 | 0.06 | 545 | 10.89 | 22.81 | 103.17 | 19.2 |
+| search-c4-r3 | pc3 | 0.05 | 0.09 | 492 | -166.84 | 17.81 | 98.33 | 19.18 |
+| search-c4-r3 | pc4 | 0.03 | 0.06 | 348 | 11.32 | 21.25 | 101.62 | 18.97 |
+| search-c4-r3 | coordinator | 0.01 | 0.15 | 145 | 30.85 | 2.88 | 0.0 | 0.0 |
+| search-c4-r3 | gateway | 0.06 | 0.14 | 177 | 30.85 | 2.88 | 0.0 | 0.0 |
+| search-c16-r1 | pc1 | 0.14 | 0.21 | 568 | 38.77 | 60.9 | 97.11 | 19.15 |
+| search-c16-r1 | pc2 | 0.09 | 0.12 | 564 | 34.18 | -105.42 | 103.17 | 19.2 |
+| search-c16-r1 | pc3 | 0.12 | 0.17 | 522 | 36.77 | -122.47 | 98.33 | 19.18 |
+| search-c16-r1 | pc4 | 0.09 | 0.13 | 348 | -143.72 | -111.35 | 101.62 | 18.97 |
+| search-c16-r1 | coordinator | 0.01 | 0.47 | 127 | 112.34 | 10.27 | 0.0 | 0.0 |
+| search-c16-r1 | gateway | 0.23 | 0.48 | 173 | 112.48 | 10.28 | 0.0 | 0.0 |
+| search-c16-r2 | pc1 | 0.14 | 0.2 | 547 | -141.23 | 58.9 | 97.11 | 19.15 |
+| search-c16-r2 | pc2 | 0.08 | 0.11 | 562 | 34.35 | 73.63 | 103.17 | 19.2 |
+| search-c16-r2 | pc3 | 0.12 | 0.17 | 527 | 37.25 | 56.87 | 98.33 | 19.18 |
+| search-c16-r2 | pc4 | 0.08 | 0.13 | 333 | 35.64 | 68.55 | 101.62 | 18.97 |
+| search-c16-r2 | coordinator | 0.01 | 0.52 | 143 | -68.37 | 10.09 | 0.0 | 0.0 |
+| search-c16-r2 | gateway | 0.24 | 0.52 | 181 | -68.5 | 10.07 | 0.0 | 0.0 |
+| search-c16-r3 | pc1 | 0.13 | 0.21 | 571 | 39.32 | 61.91 | 97.11 | 19.15 |
+| search-c16-r3 | pc2 | 0.08 | 0.12 | 557 | 32.76 | -101.28 | 103.17 | 19.2 |
+| search-c16-r3 | pc3 | 0.11 | 0.17 | 531 | 35.79 | 54.75 | 98.33 | 19.18 |
+| search-c16-r3 | pc4 | 0.08 | 0.13 | 356 | 34.26 | -105.86 | 101.62 | 18.97 |
+| search-c16-r3 | coordinator | 0.01 | 0.54 | 127 | -65.66 | 9.68 | 0.0 | 0.0 |
+| search-c16-r3 | gateway | 0.26 | 0.54 | 175 | -65.55 | 9.69 | 0.0 | 0.0 |
+| mixed | pc1 | 0.37 | 0.53 | 558 | 127.39 | 78.03 | 97.11 | 25.17 |
+| mixed | pc2 | 0.19 | 0.29 | 618 | 215.65 | 175.77 | 103.17 | 21.3 |
+| mixed | pc3 | 0.46 | 0.66 | 386 | 161.36 | 131.24 | 98.33 | 25.22 |
+| mixed | pc4 | 0.25 | 0.36 | 450 | 151.95 | 129.55 | 169.43 | 23.22 |
+| mixed | coordinator | 0.02 | 0.27 | 135 | 13.89 | 185.37 | 0.0 | 0.0 |
+| mixed | gateway | 0.1 | 0.3 | 141 | 13.83 | 185.22 | 0.0 | 0.0 |
+| freshness | pc1 | 0.2 | 0.32 | 359 | 16.93 | 22.73 | 157.85 | 25.37 |
+| freshness | pc2 | 0.04 | 0.07 | 259 | 1.23 | 1.79 | 179.89 | 25.46 |
+| freshness | pc3 | 0.07 | 0.16 | 443 | 5.81 | 7.02 | 168.03 | 25.42 |
+| freshness | pc4 | 0.04 | 0.09 | 354 | 10.95 | 17.88 | 169.43 | 25.16 |
+| freshness | coordinator | 0.01 | 0.18 | 41 | 0.31 | 0.22 | 0.0 | 0.0 |
+| freshness | gateway | 0.08 | 0.21 | 75 | 0.31 | 0.22 | 0.0 | 0.0 |
+| end | pc1 | 0.01 | 0.04 | 370 | 1.6 | 1.62 | 157.85 | 25.38 |
+| end | pc2 | 0.0 | 0.02 | 271 | 1.55 | 1.48 | 179.89 | 25.46 |
+| end | pc3 | 0.01 | 0.05 | 455 | 1.53 | 1.53 | 168.03 | 25.42 |
+| end | pc4 | 0.01 | 0.03 | 366 | 1.55 | 1.49 | 171.7 | 25.16 |
+| end | coordinator | 0.01 | 0.03 | 47 | 0.5 | 0.19 | 0.0 | 0.0 |
+| end | gateway | 0.0 | 0.03 | 75 | 0.5 | 0.19 | 0.0 | 0.0 |
+
+
+=================== [13:41:18] DESIGN B: bench 3 nodes ===================
+[13:41:24] pc4 is down
+Run bench-B-3nodes-20261211-134129 -> results\runs\bench-B-3nodes-20261211-134129
+Resetting the cluster ...
+Pipeline: ingesting and indexing books 1..300 ...
+  {books=300, ingested=300, indexed=300, failed=0, ingestion_completion_s=5.29, ingestion_docs_per_s=56.7, indexing_completion_s=5.58, indexing_docs_per_s=53.81, indexing_postings_per_s=407766, end_to_end_s=5.67, ingested_by={pc3=90, pc1=85, pc2=125}, indexed_by={pc2=125, pc1=94, pc3=81}}
+Equivalence with the reference: {pc1=99/99, pc2=99/99, pc3=99/99}
+Search c=4 rep 1: 2160.55 qps, mean 1.84 ms, p95 2.37 ms, errors 0
+Search c=4 rep 2: 2250.65 qps, mean 1.77 ms, p95 2.31 ms, errors 0
+Search c=4 rep 3: 2014.1 qps, mean 1.98 ms, p95 3.18 ms, errors 0
+Search c=16 rep 1: 7967.75 qps, mean 2.01 ms, p95 2.75 ms, errors 0
+Search c=16 rep 2: 8159.55 qps, mean 1.96 ms, p95 2.7 ms, errors 0
+Search c=16 rep 3: 8219.3 qps, mean 1.94 ms, p95 2.71 ms, errors 0
+Mixed: search with 16 clients while indexing 200 more books ...
+  {clients=16, search_while_indexing={requests=11273, successful=11273, errors=0, timeouts=0, window_s=4.8, qps=2348.54, mean_ms=6.68, p50_ms=2.8, p95_ms=24.04, p99_ms=48.62, max_ms=255.59, served_by={pc3=3758, pc1=3758, pc2=3757}}, indexing_under_search_load={books=200, ingested=200, indexed=200, failed=0, ingestion_completion_s=4.31, ingestion_docs_per_s=46.46, indexing_completion_s=4.48, indexing_docs_per_s=44.6, indexing_postings_per_s=344461, end_to_end_s=4.6, ingested_by={pc3=52, pc2=75, pc1=73}, indexed_by={pc3=59, pc1=69, pc2=72}}, duration_s=6.092, search_qps_change_vs_idle_pct=-71.06, search_p95_idle_ms=2.72}
+Freshness: {mean_submit_to_ack_ms=125.6, max_ms=27.0, markers=5, mean_ms=22.0}
+# Benchmark bench-B-3nodes-20261211-134129
+
+Design **B**, configuration `3nodes`: 3 physical host(s) with workers, 3 worker process(es).
+
+## Pipeline
+
+| Measure | Value |
+|---|---|
+| books | 300 |
+| ingested | 300 |
+| indexed | 300 |
+| failed | 0 |
+| ingestion_docs_per_s | 56.7 |
+| ingestion_completion_s | 5.29 |
+| indexing_docs_per_s | 53.81 |
+| indexing_postings_per_s | 407766 |
+| indexing_completion_s | 5.58 |
+| end_to_end_s | 5.67 |
+
+Replica catch-up after the last update: 43 ms. Equivalence with the reference: {all_equal=true, matching_per_backend={pc1=99/99, pc2=99/99, pc3=99/99}}.
+
+## Search on an idle cluster (mean of repetitions, ± sd)
+
+| Clients | qps | mean ms | p95 ms | max ms | errors | timeouts |
+|---|---|---|---|---|---|---|
+| 4 | 2141.77 ± 119.39 | 1.86 ± 0.11 | 2.62 ± 0.49 | 20.99 | 0 | 0 |
+| 16 | 8115.53 ± 131.42 | 1.97 ± 0.04 | 2.72 ± 0.03 | 47.65 | 0 | 0 |
+
+## Search while indexing
+
+{clients=16, search_while_indexing={requests=11273, successful=11273, errors=0, timeouts=0, window_s=4.8, qps=2348.54, mean_ms=6.68, p50_ms=2.8, p95_ms=24.04, p99_ms=48.62, max_ms=255.59, served_by={pc3=3758, pc1=3758, pc2=3757}}, indexing_under_search_load={books=200, ingested=200, indexed=200, failed=0, ingestion_completion_s=4.31, ingestion_docs_per_s=46.46, indexing_completion_s=4.48, indexing_docs_per_s=44.6, indexing_postings_per_s=344461, end_to_end_s=4.6, ingested_by={pc3=52, pc2=75, pc1=73}, indexed_by={pc3=59, pc1=69, pc2=72}}, duration_s=6.092, search_qps_change_vs_idle_pct=-71.06, search_p95_idle_ms=2.72}
+
+## Index freshness
+
+{mean_submit_to_ack_ms=125.6, max_ms=27.0, markers=5, mean_ms=22.0}
+
+## Resources per phase and node
+
+| Phase | Node | mean process CPU | mean host CPU | max heap MB | net rx MB/s | net tx MB/s | docs MB | index MB |
+|---|---|---|---|---|---|---|---|---|
+| setup | pc1 | 0.0 | 0.01 | 426 | 0.0 | 0.0 | 157.85 | 25.38 |
+| setup | pc2 | 0.0 | 0.03 | 338 | 0.0 | 0.0 | 179.89 | 25.46 |
+| setup | pc3 | 0.0 | 0.05 | 539 | 0.0 | 0.0 | 168.03 | 25.42 |
+| setup | coordinator | 0.01 | 0.05 | 69 | 0.0 | 0.0 | 0.0 | 0.0 |
+| setup | gateway | 0.0 | 0.04 | 77 | 0.0 | 0.0 | 0.0 | 0.0 |
+| pipeline | pc1 | 0.33 | 0.54 | 483 | 265.25 | -666.73 | 89.11 | 25.38 |
+| pipeline | pc2 | 0.2 | 0.33 | 526 | -647.92 | 142.49 | 88.07 | 25.46 |
+| pipeline | pc3 | 0.32 | 0.53 | 580 | -561.2 | -635.04 | 124.83 | 25.42 |
+| pipeline | coordinator | 0.01 | 0.1 | 123 | 2.24 | 167.02 | 0.0 | 0.0 |
+| pipeline | gateway | 0.0 | 0.1 | 79 | 2.25 | 168.0 | 0.0 | 0.0 |
+| catch-up | pc1 | 0.36 | 0.55 | 528 | 0.0 | 0.0 | 89.11 | 25.38 |
+| catch-up | pc2 | 0.19 | 0.34 | 645 | 0.0 | 0.0 | 88.07 | 25.46 |
+| catch-up | pc3 | 0.39 | 0.63 | 275 | 0.0 | 0.0 | 124.83 | 25.42 |
+| catch-up | coordinator | 0.01 | 0.13 | 127 | 0.0 | 0.0 | 0.0 | 0.0 |
+| catch-up | gateway | 0.02 | 0.1 | 79 | 0.0 | 0.0 | 0.0 | 0.0 |
+| search-c4-r1 | pc1 | 0.07 | 0.17 | 728 | -167.81 | 18.0 | 116.95 | 25.38 |
+| search-c4-r1 | pc2 | 0.03 | 0.1 | 680 | 10.39 | 19.82 | 139.11 | 25.46 |
+| search-c4-r1 | pc3 | 0.06 | 0.19 | 615 | 9.31 | 19.9 | 144.17 | 25.42 |
+| search-c4-r1 | coordinator | 0.01 | 0.23 | 145 | 26.97 | 2.55 | 0.0 | 0.0 |
+| search-c4-r1 | gateway | 0.07 | 0.23 | 182 | 26.98 | 2.55 | 0.0 | 0.0 |
+| search-c4-r2 | pc1 | 0.06 | 0.11 | 733 | 12.73 | 20.9 | 116.95 | 25.38 |
+| search-c4-r2 | pc2 | 0.03 | 0.07 | 664 | 11.53 | 21.8 | 139.11 | 25.46 |
+| search-c4-r2 | pc3 | 0.05 | 0.1 | 655 | 10.66 | 22.79 | 144.17 | 25.42 |
+| search-c4-r2 | coordinator | 0.01 | 0.24 | 96 | 29.39 | 2.79 | 0.0 | 0.0 |
+| search-c4-r2 | gateway | 0.07 | 0.23 | 182 | 29.38 | 2.79 | 0.0 | 0.0 |
+| search-c4-r3 | pc1 | 0.06 | 0.1 | 729 | 11.53 | 18.99 | 116.95 | 25.38 |
+| search-c4-r3 | pc2 | 0.03 | 0.06 | 681 | 10.49 | -158.89 | 139.11 | 25.46 |
+| search-c4-r3 | pc3 | 0.05 | 0.09 | 657 | 9.78 | 20.72 | 144.17 | 25.42 |
+| search-c4-r3 | coordinator | 0.01 | 0.28 | 144 | 24.84 | 2.35 | 0.0 | 0.0 |
+| search-c4-r3 | gateway | 0.07 | 0.28 | 170 | 24.82 | 2.35 | 0.0 | 0.0 |
+| search-c16-r1 | pc1 | 0.14 | 0.21 | 722 | 44.54 | 73.84 | 116.95 | 25.38 |
+| search-c16-r1 | pc2 | 0.09 | 0.12 | 698 | 41.06 | 78.16 | 139.11 | 25.46 |
+| search-c16-r1 | pc3 | 0.14 | 0.22 | 674 | 38.09 | -89.79 | 144.17 | 25.42 |
+| search-c16-r1 | coordinator | 0.01 | 0.58 | 66 | -68.6 | 9.44 | 0.0 | 0.0 |
+| search-c16-r1 | gateway | 0.25 | 0.58 | 180 | -68.66 | 9.43 | 0.0 | 0.0 |
+| search-c16-r2 | pc1 | 0.15 | 0.22 | 727 | 45.97 | -102.65 | 116.95 | 25.63 |
+| search-c16-r2 | pc2 | 0.09 | 0.13 | 675 | -136.5 | 79.72 | 139.11 | 25.46 |
+| search-c16-r2 | pc3 | 0.14 | 0.21 | 683 | 38.97 | 83.75 | 144.17 | 25.4 |
+| search-c16-r2 | coordinator | 0.01 | 0.57 | 120 | 108.3 | 9.91 | 0.0 | 0.0 |
+| search-c16-r2 | gateway | 0.24 | 0.56 | 178 | 108.25 | 9.91 | 0.0 | 0.0 |
+| search-c16-r3 | pc1 | 0.15 | 0.22 | 753 | 47.23 | 78.28 | 116.95 | 25.63 |
+| search-c16-r3 | pc2 | 0.1 | 0.13 | 653 | 43.55 | -96.24 | 139.11 | 25.46 |
+| search-c16-r3 | pc3 | 0.15 | 0.22 | 651 | -138.23 | -92.43 | 144.17 | 25.4 |
+| search-c16-r3 | coordinator | 0.01 | 0.56 | 148 | -68.52 | 10.08 | 0.0 | 0.0 |
+| search-c16-r3 | gateway | 0.24 | 0.57 | 182 | 102.48 | 9.38 | 0.0 | 0.0 |
+| mixed | pc1 | 0.45 | 0.64 | 706 | -629.03 | -672.66 | 177.12 | 33.84 |
+| mixed | pc2 | 0.19 | 0.28 | 711 | 250.83 | 211.38 | 173.15 | 33.59 |
+| mixed | pc3 | 0.44 | 0.61 | 661 | 166.41 | 136.22 | 222.49 | 33.68 |
+| mixed | coordinator | 0.01 | 0.34 | 68 | 22.55 | 148.82 | 0.0 | 0.0 |
+| mixed | gateway | 0.12 | 0.35 | 158 | 22.62 | 149.5 | 0.0 | 0.0 |
+| freshness | pc1 | 0.1 | 0.19 | 599 | 29.6 | 41.03 | 197.87 | 33.97 |
+| freshness | pc2 | 0.04 | 0.06 | 432 | 22.51 | 36.18 | 237.88 | 33.77 |
+| freshness | pc3 | 0.1 | 0.2 | 438 | 15.49 | 29.18 | 222.49 | 33.68 |
+| freshness | coordinator | 0.01 | 0.21 | 80 | 0.18 | 0.17 | 0.0 | 0.0 |
+| freshness | gateway | 0.09 | 0.27 | 110 | 0.19 | 0.17 | 0.0 | 0.0 |
+| end | pc1 | 0.01 | 0.05 | 604 | 0.0 | 0.0 | 197.87 | 33.97 |
+| end | pc2 | 0.0 | 0.02 | 438 | 0.0 | 0.0 | 237.88 | 33.77 |
+| end | pc3 | 0.01 | 0.03 | 449 | 0.95 | 1.24 | 241.72 | 33.68 |
+| end | coordinator | 0.0 | 0.09 | 86 | 0.41 | 0.17 | 0.0 | 0.0 |
+| end | gateway | 0.0 | 0.09 | 110 | 0.35 | 0.17 | 0.0 | 0.0 |
+
+
+=================== [13:44:20] DESIGN B: bench 2 nodes ===================
+[13:44:25] pc3 is down
+Run bench-B-2nodes-20261211-134430 -> results\runs\bench-B-2nodes-20261211-134430
+Resetting the cluster ...
+Pipeline: ingesting and indexing books 1..300 ...
+  {books=300, ingested=300, indexed=300, failed=0, ingestion_completion_s=6.5, ingestion_docs_per_s=46.18, indexing_completion_s=6.57, indexing_docs_per_s=45.66, indexing_postings_per_s=345958, end_to_end_s=6.73, ingested_by={pc2=156, pc1=144}, indexed_by={pc1=137, pc2=163}}
+Equivalence with the reference: {pc1=99/99, pc2=99/99}
+Search c=4 rep 1: 2792.7 qps, mean 1.43 ms, p95 1.87 ms, errors 0
+Search c=4 rep 2: 2838.8 qps, mean 1.41 ms, p95 1.84 ms, errors 0
+Search c=4 rep 3: 2930.2 qps, mean 1.36 ms, p95 1.79 ms, errors 0
+Search c=16 rep 1: 8941.85 qps, mean 1.79 ms, p95 2.22 ms, errors 0
+Search c=16 rep 2: 8780.65 qps, mean 1.82 ms, p95 2.3 ms, errors 0
+Search c=16 rep 3: 8621.85 qps, mean 1.85 ms, p95 2.35 ms, errors 0
+Mixed: search with 16 clients while indexing 200 more books ...
+  {clients=16, search_while_indexing={requests=17259, successful=17259, errors=0, timeouts=0, window_s=6.555, qps=2632.95, mean_ms=5.81, p50_ms=2.28, p95_ms=23.36, p99_ms=53.31, max_ms=287.84, served_by={pc1=8629, pc2=8630}}, indexing_under_search_load={books=200, ingested=200, indexed=200, failed=0, ingestion_completion_s=6.23, ingestion_docs_per_s=32.09, indexing_completion_s=6.35, indexing_docs_per_s=31.49, indexing_postings_per_s=243200, end_to_end_s=6.48, ingested_by={pc1=79, pc2=121}, indexed_by={pc1=84, pc2=116}}, duration_s=8.298, search_qps_change_vs_idle_pct=-70.02, search_p95_idle_ms=2.29}
+Freshness: {max_ms=19.0, mean_submit_to_ack_ms=146.0, mean_ms=13.6, markers=5}
+# Benchmark bench-B-2nodes-20261211-134430
+
+Design **B**, configuration `2nodes`: 2 physical host(s) with workers, 2 worker process(es).
+
+## Pipeline
+
+| Measure | Value |
+|---|---|
+| books | 300 |
+| ingested | 300 |
+| indexed | 300 |
+| failed | 0 |
+| ingestion_docs_per_s | 46.18 |
+| ingestion_completion_s | 6.5 |
+| indexing_docs_per_s | 45.66 |
+| indexing_postings_per_s | 345958 |
+| indexing_completion_s | 6.57 |
+| end_to_end_s | 6.73 |
+
+Replica catch-up after the last update: 34 ms. Equivalence with the reference: {all_equal=true, matching_per_backend={pc1=99/99, pc2=99/99}}.
+
+## Search on an idle cluster (mean of repetitions, ± sd)
+
+| Clients | qps | mean ms | p95 ms | max ms | errors | timeouts |
+|---|---|---|---|---|---|---|
+| 4 | 2853.9 ± 69.98 | 1.4 ± 0.04 | 1.83 ± 0.04 | 22.78 | 0 | 0 |
+| 16 | 8781.45 ± 160.0 | 1.82 ± 0.03 | 2.29 ± 0.07 | 50.54 | 0 | 0 |
+
+## Search while indexing
+
+{clients=16, search_while_indexing={requests=17259, successful=17259, errors=0, timeouts=0, window_s=6.555, qps=2632.95, mean_ms=5.81, p50_ms=2.28, p95_ms=23.36, p99_ms=53.31, max_ms=287.84, served_by={pc1=8629, pc2=8630}}, indexing_under_search_load={books=200, ingested=200, indexed=200, failed=0, ingestion_completion_s=6.23, ingestion_docs_per_s=32.09, indexing_completion_s=6.35, indexing_docs_per_s=31.49, indexing_postings_per_s=243200, end_to_end_s=6.48, ingested_by={pc1=79, pc2=121}, indexed_by={pc1=84, pc2=116}}, duration_s=8.298, search_qps_change_vs_idle_pct=-70.02, search_p95_idle_ms=2.29}
+
+## Index freshness
+
+{max_ms=19.0, mean_submit_to_ack_ms=146.0, mean_ms=13.6, markers=5}
+
+## Resources per phase and node
+
+| Phase | Node | mean process CPU | mean host CPU | max heap MB | net rx MB/s | net tx MB/s | docs MB | index MB |
+|---|---|---|---|---|---|---|---|---|
+| setup | pc1 | 0.0 | 0.01 | 325 | 0.0 | 0.0 | 197.87 | 33.97 |
+| setup | pc2 | 0.0 | 0.03 | 551 | 0.0 | 0.0 | 237.88 | 33.77 |
+| setup | coordinator | 0.01 | 0.06 | 104 | 0.0 | 0.0 | 0.0 | 0.0 |
+| setup | gateway | 0.01 | 0.06 | 112 | 0.0 | 0.0 | 0.0 | 0.0 |
+| pipeline | pc1 | 0.43 | 0.61 | 625 | 256.71 | 163.96 | 30.62 | 33.97 |
+| pipeline | pc2 | 0.22 | 0.32 | 585 | 253.55 | 173.03 | 142.18 | 33.77 |
+| pipeline | coordinator | 0.01 | 0.09 | 142 | 1.88 | 173.71 | 0.0 | 0.0 |
+| pipeline | gateway | 0.0 | 0.08 | 112 | 1.88 | 173.72 | 0.0 | 0.0 |
+| search-c4-r1 | pc1 | 0.11 | 0.29 | 859 | 32.25 | 39.75 | 200.12 | 33.97 |
+| search-c4-r1 | pc2 | 0.06 | 0.17 | 839 | -142.18 | -124.16 | 200.12 | 33.77 |
+| search-c4-r1 | coordinator | 0.0 | 0.17 | 58 | 32.0 | 3.35 | 0.0 | 0.0 |
+| search-c4-r1 | gateway | 0.06 | 0.17 | 178 | 32.0 | 3.35 | 0.0 | 0.0 |
+| search-c4-r2 | pc1 | 0.1 | 0.23 | 869 | 19.23 | 33.73 | 200.12 | 33.97 |
+| search-c4-r2 | pc2 | 0.05 | 0.1 | 853 | 14.7 | 39.33 | 200.12 | 33.77 |
+| search-c4-r2 | coordinator | 0.0 | 0.17 | 96 | -141.09 | 3.49 | 0.0 | 0.0 |
+| search-c4-r2 | gateway | 0.06 | 0.16 | 191 | -141.11 | 3.49 | 0.0 | 0.0 |
+| search-c4-r3 | pc1 | 0.1 | 0.15 | 848 | -158.59 | 35.82 | 200.12 | 33.97 |
+| search-c4-r3 | pc2 | 0.06 | 0.08 | 866 | 15.53 | 41.42 | 200.12 | 33.77 |
+| search-c4-r3 | coordinator | 0.0 | 0.15 | 134 | 38.97 | 3.62 | 0.0 | 0.0 |
+| search-c4-r3 | gateway | 0.07 | 0.15 | 183 | 38.97 | 3.62 | 0.0 | 0.0 |
+| search-c16-r1 | pc1 | 0.22 | 0.29 | 856 | 60.29 | -71.81 | 200.12 | 33.97 |
+| search-c16-r1 | pc2 | 0.14 | 0.19 | 840 | 45.55 | -54.58 | 200.12 | 33.77 |
+| search-c16-r1 | coordinator | 0.01 | 0.52 | 150 | 118.08 | -167.99 | 0.0 | 0.0 |
+| search-c16-r1 | gateway | 0.25 | 0.52 | 191 | 118.09 | -167.99 | 0.0 | 0.0 |
+| search-c16-r2 | pc1 | 0.2 | 0.28 | 884 | 59.57 | -73.34 | 200.12 | 38.25 |
+| search-c16-r2 | pc2 | 0.14 | 0.18 | 842 | 42.27 | -63.86 | 200.12 | 38.25 |
+| search-c16-r2 | coordinator | 0.01 | 0.57 | 66 | -60.76 | 10.79 | 0.0 | 0.0 |
+| search-c16-r2 | gateway | 0.26 | 0.56 | 193 | -60.91 | 10.78 | 0.0 | 0.0 |
+| search-c16-r3 | pc1 | 0.2 | 0.28 | 877 | -110.57 | 110.8 | 200.12 | 38.25 |
+| search-c16-r3 | pc2 | 0.14 | 0.19 | 834 | -128.6 | 116.52 | 200.12 | 38.25 |
+| search-c16-r3 | coordinator | 0.01 | 0.59 | 106 | -58.46 | 10.35 | 0.0 | 0.0 |
+| search-c16-r3 | gateway | 0.27 | 0.59 | 184 | -58.69 | 10.33 | 0.0 | 0.0 |
+| mixed | pc1 | 0.54 | 0.75 | 949 | 225.74 | -435.72 | 337.51 | 50.71 |
+| mixed | pc2 | 0.26 | 0.35 | 842 | 217.29 | -416.98 | 260.52 | 50.71 |
+| mixed | coordinator | 0.01 | 0.31 | 144 | 54.08 | 113.31 | 0.0 | 0.0 |
+| mixed | gateway | 0.12 | 0.32 | 179 | 54.45 | 113.34 | 0.0 | 0.0 |
+| freshness | pc1 | 0.1 | 0.18 | 699 | 53.56 | 76.4 | 337.51 | 50.71 |
+| freshness | pc2 | 0.05 | 0.08 | 767 | 50.94 | 120.36 | 338.73 | 50.71 |
+| freshness | coordinator | 0.0 | 0.2 | 12 | 21.39 | 2.07 | 0.0 | 0.0 |
+| freshness | gateway | 0.06 | 0.16 | 170 | 23.47 | 2.26 | 0.0 | 0.0 |
+| end | pc1 | 0.01 | 0.05 | 711 | 0.0 | 0.0 | 338.73 | 50.71 |
+| end | pc2 | 0.0 | 0.03 | 205 | 0.0 | 0.0 | 338.73 | 50.71 |
+| end | coordinator | 0.01 | 0.03 | 16 | 0.24 | 0.12 | 0.0 | 0.0 |
+| end | gateway | 0.0 | 0.02 | 170 | 0.24 | 0.12 | 0.0 | 0.0 |
+
+
+=================== [13:47:23] DESIGN B: bench 1 node ===================
+[13:47:29] pc2 is down
+Run bench-B-1node-20261211-134734 -> results\runs\bench-B-1node-20261211-134734
+Resetting the cluster ...
+Pipeline: ingesting and indexing books 1..300 ...
+  {books=300, ingested=300, indexed=300, failed=0, ingestion_completion_s=8.51, ingestion_docs_per_s=35.24, indexing_completion_s=9.66, indexing_docs_per_s=31.05, indexing_postings_per_s=235257, end_to_end_s=9.82, ingested_by={pc1=300}, indexed_by={pc1=300}}
+Equivalence with the reference: {pc1=99/99}
+Search c=4 rep 1: 3192.9 qps, mean 1.24 ms, p95 1.5 ms, errors 0
+Search c=4 rep 2: 3237.85 qps, mean 1.23 ms, p95 1.52 ms, errors 0
+Search c=4 rep 3: 3410.55 qps, mean 1.17 ms, p95 1.45 ms, errors 0
+Search c=16 rep 1: 10672.2 qps, mean 1.5 ms, p95 1.78 ms, errors 0
+Search c=16 rep 2: 10819.3 qps, mean 1.48 ms, p95 1.75 ms, errors 0
+Search c=16 rep 3: 10782.65 qps, mean 1.48 ms, p95 1.75 ms, errors 0
+Mixed: search with 16 clients while indexing 200 more books ...
+  {clients=16, search_while_indexing={requests=63200, successful=63200, errors=0, timeouts=0, window_s=9.852, qps=6414.94, mean_ms=2.46, p50_ms=1.58, p95_ms=7.89, p99_ms=17.59, max_ms=51.4, served_by={pc1=63200}}, indexing_under_search_load={books=200, ingested=200, indexed=200, failed=0, ingestion_completion_s=5.36, ingestion_docs_per_s=37.33, indexing_completion_s=9.5, indexing_docs_per_s=21.06, indexing_postings_per_s=162637, end_to_end_s=9.63, ingested_by={pc1=200}, indexed_by={pc1=200}}, duration_s=10.176, search_qps_change_vs_idle_pct=-40.37, search_p95_idle_ms=1.76}
+Freshness: {mean_submit_to_ack_ms=330.2, max_ms=7.0, markers=5, mean_ms=5.2}
+# Benchmark bench-B-1node-20261211-134734
+
+Design **B**, configuration `1node`: 1 physical host(s) with workers, 1 worker process(es).
+
+## Pipeline
+
+| Measure | Value |
+|---|---|
+| books | 300 |
+| ingested | 300 |
+| indexed | 300 |
+| failed | 0 |
+| ingestion_docs_per_s | 35.24 |
+| ingestion_completion_s | 8.51 |
+| indexing_docs_per_s | 31.05 |
+| indexing_postings_per_s | 235257 |
+| indexing_completion_s | 9.66 |
+| end_to_end_s | 9.82 |
+
+Replica catch-up after the last update: 41 ms. Equivalence with the reference: {matching_per_backend={pc1=99/99}, all_equal=true}.
+
+## Search on an idle cluster (mean of repetitions, ± sd)
+
+| Clients | qps | mean ms | p95 ms | max ms | errors | timeouts |
+|---|---|---|---|---|---|---|
+| 4 | 3280.43 ± 114.9 | 1.21 ± 0.04 | 1.49 ± 0.04 | 27.33 | 0 | 0 |
+| 16 | 10758.05 ± 76.57 | 1.49 ± 0.01 | 1.76 ± 0.02 | 61.27 | 0 | 0 |
+
+## Search while indexing
+
+{clients=16, search_while_indexing={requests=63200, successful=63200, errors=0, timeouts=0, window_s=9.852, qps=6414.94, mean_ms=2.46, p50_ms=1.58, p95_ms=7.89, p99_ms=17.59, max_ms=51.4, served_by={pc1=63200}}, indexing_under_search_load={books=200, ingested=200, indexed=200, failed=0, ingestion_completion_s=5.36, ingestion_docs_per_s=37.33, indexing_completion_s=9.5, indexing_docs_per_s=21.06, indexing_postings_per_s=162637, end_to_end_s=9.63, ingested_by={pc1=200}, indexed_by={pc1=200}}, duration_s=10.176, search_qps_change_vs_idle_pct=-40.37, search_p95_idle_ms=1.76}
+
+## Index freshness
+
+{mean_submit_to_ack_ms=330.2, max_ms=7.0, markers=5, mean_ms=5.2}
+
+## Resources per phase and node
+
+| Phase | Node | mean process CPU | mean host CPU | max heap MB | net rx MB/s | net tx MB/s | docs MB | index MB |
+|---|---|---|---|---|---|---|---|---|
+| setup | pc1 | 0.0 | 0.03 | 736 | 0.0 | 0.0 | 338.73 | 50.71 |
+| setup | coordinator | 0.01 | 0.03 | 28 | 0.0 | 0.0 | 0.0 | 0.0 |
+| setup | gateway | 0.0 | 0.06 | 172 | 0.0 | 0.0 | 0.0 | 0.0 |
+| pipeline | pc1 | 0.33 | 0.53 | 848 | 135.33 | 1.38 | 153.24 | 50.71 |
+| pipeline | coordinator | 0.01 | 0.08 | 80 | 1.34 | 117.81 | 0.0 | 0.0 |
+| pipeline | gateway | 0.0 | 0.08 | 172 | 1.34 | 117.81 | 0.0 | 0.0 |
+| search-c4-r1 | pc1 | 0.14 | 0.3 | 813 | 3.99 | 42.0 | 200.12 | 50.71 |
+| search-c4-r1 | coordinator | 0.0 | 0.24 | 104 | 38.25 | 3.53 | 0.0 | 0.0 |
+| search-c4-r1 | gateway | 0.09 | 0.24 | 194 | 38.22 | 3.53 | 0.0 | 0.0 |
+| search-c4-r2 | pc1 | 0.14 | 0.32 | 847 | 4.46 | 46.63 | 200.12 | 50.71 |
+| search-c4-r2 | coordinator | 0.0 | 0.24 | 128 | 43.51 | 4.01 | 0.0 | 0.0 |
+| search-c4-r2 | gateway | 0.1 | 0.24 | 196 | 43.54 | 4.02 | 0.0 | 0.0 |
+| search-c4-r3 | pc1 | 0.15 | 0.2 | 851 | 5.02 | 52.85 | 200.12 | 50.71 |
+| search-c4-r3 | coordinator | 0.0 | 0.23 | 148 | -133.1 | 4.2 | 0.0 | 0.0 |
+| search-c4-r3 | gateway | 0.1 | 0.23 | 192 | -133.1 | 4.2 | 0.0 | 0.0 |
+| search-c16-r1 | pc1 | 0.41 | 0.53 | 855 | 15.46 | -14.85 | 200.12 | 50.71 |
+| search-c16-r1 | coordinator | 0.01 | 0.63 | 32 | 140.54 | 12.83 | 0.0 | 0.0 |
+| search-c16-r1 | gateway | 0.3 | 0.65 | 195 | 140.54 | 12.83 | 0.0 | 0.0 |
+| search-c16-r2 | pc1 | 0.43 | 0.51 | 836 | -162.94 | -10.8 | 200.12 | 38.25 |
+| search-c16-r2 | coordinator | 0.01 | 0.64 | 54 | -33.53 | 13.27 | 0.0 | 0.0 |
+| search-c16-r2 | gateway | 0.3 | 0.64 | 199 | -33.62 | 13.26 | 0.0 | 0.0 |
+| search-c16-r3 | pc1 | 0.42 | 0.51 | 856 | 16.36 | 2.18 | 200.12 | 38.25 |
+| search-c16-r3 | coordinator | 0.01 | 0.63 | 78 | -33.09 | 12.64 | 0.0 | 0.0 |
+| search-c16-r3 | gateway | 0.3 | 0.64 | 201 | -33.2 | 12.63 | 0.0 | 0.0 |
+| mixed | pc1 | 0.68 | 0.87 | 910 | 109.61 | -358.29 | 338.73 | 48.01 |
+| mixed | coordinator | 0.01 | 0.44 | 114 | 75.94 | -388.31 | 0.0 | 0.0 |
+| mixed | gateway | 0.18 | 0.44 | 178 | 75.9 | -387.83 | 0.0 | 0.0 |
+| freshness | pc1 | 0.15 | 0.22 | 425 | 2.54 | 26.53 | 338.73 | 50.71 |
+| freshness | coordinator | 0.01 | 0.14 | 124 | 0.07 | 0.08 | 0.0 | 0.0 |
+| freshness | gateway | 0.05 | 0.14 | 80 | 0.07 | 0.09 | 0.0 | 0.0 |
+| end | pc1 | 0.01 | 0.04 | 435 | 0.94 | 0.14 | 338.73 | 50.71 |
+| end | coordinator | 0.01 | 0.03 | 126 | 0.0 | 0.0 | 0.0 | 0.0 |
+| end | gateway | 0.0 | 0.03 | 80 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+
+=================== [13:50:33] DESIGN B: restart pc2-pc4 ===================
+[13:51:23] 4 workers ready
+
+=================== [13:51:33] DESIGN B: chaos one-node ===================
+Run chaos-one-node-B-4nodes-20261211-135133 -> results\runs\chaos-one-node-B-4nodes-20261211-135133
+Baseline: reset and index 150 books ...
+Fault injected (halt) on [pc4]; waiting for recovery ...
+Reference answers for 100 queries over 450 books computed in 10,1 s
+# Fault test chaos-one-node-B-4nodes-20261211-135133
+
+Design **B**, scenario **one-node** (1 concurrent node loss(es), declared tolerance 1). Fault: controlled process stop of the worker (supervisor restart after DOWN_S). Victims: [pc4].
+
+Timeline (ms from the start of the load): {load_start=0, books_submitted=18044, fault=20046, victims_out_of_pool=22108, victims_ready_again=72031, pipeline_done=102032}
+
+## Availability
+
+| Window | requests | successful | errors | timeouts | qps | mean ms | p95 ms | max ms |
+|---|---|---|---|---|---|---|---|---|
+| before | 801 | 801 | 0 | 0 | 40.05 | 6.94 | 14.83 | 240.4 |
+| during | 2080 | 2080 | 0 | 0 | 40.02 | 217.95 | 2090.51 | 4735.54 |
+| after | 1200 | 1200 | 0 | 0 | 40.04 | 5.2 | 7.95 | 71.54 |
+
+Continuously available: **true**; failed requests 0; longest period with no successful answer 0 s; victims serve again after {pc4=52187} ms.
+
+## Detection and takeover
+
+{pc4={pool_leave_after_ms=1543, declared_dead_after_ms=2548, alive_again_after_ms=48910, pool_join_after_ms=51934, gateway_stops_routing_after_ms=1205}}
+
+Tasks taken over: 3 (details in summary.json).
+
+## Integrity
+
+{no_data_loss_observed=true, tasks_not_indexed={}, documents={acknowledged=450, with_all_2_copies=438, under_replicated=12, temporarily_inaccessible=0, lost=0, lost_ids=[]}, query_results_equal_reference=true, index={acknowledged_updates=450, per_backend={pc1={present=450, wrong_word_count=0, missing=0}, pc2={present=450, wrong_word_count=0, missing=0}, pc3={present=450, wrong_word_count=0, missing=0}, pc4={present=450, wrong_word_count=0, missing=0}}, books_missing_somewhere=0, missing_ids=[]}}
+
+[13:53:37] 4 workers ready
+
+=================== [13:53:47] DESIGN B: chaos one-node (repeat) ===================
+Run chaos-one-node-B-4nodes-20261211-135347 -> results\runs\chaos-one-node-B-4nodes-20261211-135347
+Baseline: reset and index 150 books ...
+Fault injected (halt) on [pc4]; waiting for recovery ...
+Reference answers for 100 queries over 450 books computed in 10,1 s
+# Fault test chaos-one-node-B-4nodes-20261211-135347
+
+Design **B**, scenario **one-node** (1 concurrent node loss(es), declared tolerance 1). Fault: controlled process stop of the worker (supervisor restart after DOWN_S). Victims: [pc4].
+
+Timeline (ms from the start of the load): {load_start=0, books_submitted=18033, fault=20035, victims_out_of_pool=22150, victims_ready_again=71890, pipeline_done=101904}
+
+## Availability
+
+| Window | requests | successful | errors | timeouts | qps | mean ms | p95 ms | max ms |
+|---|---|---|---|---|---|---|---|---|
+| before | 800 | 800 | 0 | 0 | 40.05 | 5.63 | 12.07 | 45.41 |
+| during | 2075 | 1861 | 203 | 11 | 35.9 | 226.11 | 2699.95 | 4997.96 |
+| after | 1201 | 1201 | 0 | 0 | 40.03 | 4.98 | 7.7 | 64.93 |
+
+Continuously available: **false**; failed requests 214; longest period with no successful answer 4 s; victims serve again after {pc4=52138} ms.
+
+## Detection and takeover
+
+{pc4={pool_leave_after_ms=1417, declared_dead_after_ms=2427, alive_again_after_ms=48780, pool_join_after_ms=51807, gateway_stops_routing_after_ms=1203}}
+
+Tasks taken over: 4 (details in summary.json).
+
+## Integrity
+
+{no_data_loss_observed=true, tasks_not_indexed={}, documents={acknowledged=450, with_all_2_copies=438, under_replicated=12, temporarily_inaccessible=0, lost=0, lost_ids=[]}, query_results_equal_reference=true, index={acknowledged_updates=450, per_backend={pc1={present=450, wrong_word_count=0, missing=0}, pc2={present=450, wrong_word_count=0, missing=0}, pc3={present=450, wrong_word_count=0, missing=0}, pc4={present=450, wrong_word_count=0, missing=0}}, books_missing_somewhere=0, missing_ids=[]}}
+
+[13:55:50] 4 workers ready
+
+=================== [13:56:00] DESIGN B: chaos two-nodes ===================
+Run chaos-two-nodes-B-4nodes-20261211-135600 -> results\runs\chaos-two-nodes-B-4nodes-20261211-135600
+Baseline: reset and index 150 books ...
+Fault injected (halt) on [pc3, pc4]; waiting for recovery ...
+Reference answers for 100 queries over 450 books computed in 10,1 s
+# Fault test chaos-two-nodes-B-4nodes-20261211-135600
+
+Design **B**, scenario **two-nodes** (2 concurrent node loss(es), declared tolerance 1, **limit test**). Fault: controlled process stop of the worker (supervisor restart after DOWN_S). Victims: [pc3, pc4].
+
+Timeline (ms from the start of the load): {load_start=0, books_submitted=18040, fault=20041, victims_out_of_pool=22311, victims_ready_again=72307, pipeline_done=102316}
+
+## Availability
+
+| Window | requests | successful | errors | timeouts | qps | mean ms | p95 ms | max ms |
+|---|---|---|---|---|---|---|---|---|
+| before | 801 | 801 | 0 | 0 | 40.05 | 6.55 | 14.21 | 238.57 |
+| during | 2090 | 1854 | 214 | 22 | 35.5 | 212.3 | 2693.26 | 4987.59 |
+| after | 1201 | 1201 | 0 | 0 | 40.05 | 6.21 | 9.29 | 84.05 |
+
+Continuously available: **false**; failed requests 236; longest period with no successful answer 4 s; victims serve again after {pc3=52554, pc4=52478} ms.
+
+## Detection and takeover
+
+{pc3={pool_leave_after_ms=1675, declared_dead_after_ms=2686, alive_again_after_ms=49017, pool_join_after_ms=52053, gateway_stops_routing_after_ms=1178}, pc4={pool_leave_after_ms=1675, declared_dead_after_ms=2686, alive_again_after_ms=49017, pool_join_after_ms=52053, gateway_stops_routing_after_ms=1208}}
+
+Tasks taken over: 8 (details in summary.json).
+
+## Integrity
+
+{documents={acknowledged=450, with_all_2_copies=441, under_replicated=9, temporarily_inaccessible=0, lost=0, lost_ids=[]}, query_results_equal_reference=false, index={acknowledged_updates=450, per_backend={pc1={missing=75, present=375, wrong_word_count=0}, pc2={missing=75, present=375, wrong_word_count=0}, pc3={missing=75, present=375, wrong_word_count=0}, pc4={missing=75, present=375, wrong_word_count=0}}, books_missing_somewhere=75, missing_ids=[256, 1, 257, 259, 260, 6, 135, 9, 268, 272, 145, 18, 274, 19, 147, 275, 20, 280, 285, 30, 286, 159, 32, 161, 290, 163, 291, 164, 37, 171, 172, 51, 179, 181, 56, 186, 187, 61, 189, 190, 191, 65, 196, 69, 198, 71, 72, 73, 74, 77, 78, 206, 208, 211, 84, 86, 215, 219, 93, 94, 223, 97, 225, 226, 101, 231, 240, 242, 244, 117, 245, 246, 119, 121, 251]}, no_data_loss_observed=false, tasks_not_indexed={}}
+
+[13:58:03] 4 workers ready
+
+=================== [13:58:03] DESIGN B: recover-index ===================
+Run recover-B-4nodes-20261211-135804 -> results\runs\recover-B-4nodes-20261211-135804
+Reference answers for 100 queries over 450 books computed in 10,0 s
+Requeued every indexed book: {"requeued":450}
+Reference answers for 100 queries over 450 books computed in 9,8 s
+{
+  "checked_at_ms": 1796997506213,
+  "unreachable_nodes": [],
+  "documents": {
+    "acknowledged": 450,
+    "with_all_2_copies": 441,
+    "under_replicated": 9,
+    "temporarily_inaccessible": 0,
+    "lost": 0,
+    "lost_ids": []
+  },
+  "index": {
+    "acknowledged_updates": 450,
+    "per_backend": {
+      "pc1": {
+        "wrong_word_count": 0,
+        "present": 450,
+        "missing": 0
+      },
+      "pc2": {
+        "wrong_word_count": 0,
+        "present": 450,
+        "missing": 0
+      },
+      "pc3": {
+        "wrong_word_count": 0,
+        "present": 450,
+        "missing": 0
+      },
+      "pc4": {
+        "wrong_word_count": 0,
+        "present": 450,
+        "missing": 0
+      }
+    },
+    "books_missing_somewhere": 0,
+    "missing_ids": []
+  },
+  "tasks_not_indexed": {},
+  "events_since_start": {
+    "reset": 1,
+    "claim_ingest": 454,
+    "ingested": 450,
+    "claim_index": 914,
+    "indexed": 900,
+    "pool_leave": 2,
+    "dead": 2,
+    "released": 8,
+    "retry": 10,
+    "alive": 2,
+    "pool_join": 2,
+    "requeue_index": 1
+  },
+  "no_data_loss_observed": true,
+  "query_results_equal_reference": true,
+  "recovery_seconds": 18.063
+}
+[13:58:38] 4 workers ready
+
+=================== [13:58:48] DESIGN B: chaos three-nodes ===================
+Run chaos-three-nodes-B-4nodes-20261211-135849 -> results\runs\chaos-three-nodes-B-4nodes-20261211-135849
+Baseline: reset and index 150 books ...
+Fault injected (halt) on [pc2, pc3, pc4]; waiting for recovery ...
+Reference answers for 100 queries over 450 books computed in 10,1 s
+# Fault test chaos-three-nodes-B-4nodes-20261211-135849
+
+Design **B**, scenario **three-nodes** (3 concurrent node loss(es), declared tolerance 1, **limit test**). Fault: controlled process stop of the worker (supervisor restart after DOWN_S). Victims: [pc2, pc3, pc4].
+
+Timeline (ms from the start of the load): {load_start=0, books_submitted=18037, fault=20047, victims_out_of_pool=22353, victims_ready_again=72097, pipeline_done=102110}
+
+## Availability
+
+| Window | requests | successful | errors | timeouts | qps | mean ms | p95 ms | max ms |
+|---|---|---|---|---|---|---|---|---|
+| before | 801 | 801 | 0 | 0 | 40.04 | 7.69 | 20.97 | 280.56 |
+| during | 2082 | 1626 | 331 | 125 | 31.26 | 3.23 | 4.43 | 69.75 |
+| after | 1201 | 1201 | 0 | 0 | 40.02 | 6.35 | 9.95 | 84.78 |
+
+Continuously available: **false**; failed requests 456; longest period with no successful answer 10 s; victims serve again after {pc2=52526, pc3=52551, pc4=52478} ms.
+
+## Detection and takeover
+
+{pc2={pool_leave_after_ms=1606, declared_dead_after_ms=2612, alive_again_after_ms=49011, pool_join_after_ms=52035, gateway_stops_routing_after_ms=1182}, pc3={pool_leave_after_ms=1606, declared_dead_after_ms=2612, alive_again_after_ms=49011, pool_join_after_ms=52035, gateway_stops_routing_after_ms=1219}, pc4={pool_leave_after_ms=1606, declared_dead_after_ms=2612, alive_again_after_ms=49011, pool_join_after_ms=52035, gateway_stops_routing_after_ms=1218}}
+
+Tasks taken over: 11 (details in summary.json).
+
+## Integrity
+
+{no_data_loss_observed=false, tasks_not_indexed={}, documents={acknowledged=450, with_all_2_copies=307, under_replicated=143, temporarily_inaccessible=0, lost=0, lost_ids=[]}, query_results_equal_reference=false, index={acknowledged_updates=450, per_backend={pc1={wrong_word_count=0, missing=142, present=308}, pc2={wrong_word_count=0, missing=142, present=308}, pc3={wrong_word_count=0, missing=142, present=308}, pc4={wrong_word_count=0, missing=142, present=308}}, books_missing_somewhere=142, missing_ids=[256, 1, 257, 2, 259, 260, 6, 263, 264, 9, 10, 267, 268, 14, 271, 272, 273, 18, 274, 19, 275, 20, 23, 279, 280, 27, 30, 32, 34, 36, 37, 38, 45, 47, 49, 51, 55, 56, 61, 63, 65, 67, 69, 70, 71, 72, 73, 74, 75, 77, 78, 79, 84, 86, 88, 93, 94, 96, 97, 98, 101, 108, 111, 112, 117, 118, 119, 121, 122, 123, 125, 127, 128, 129, 130, 131, 132, 135, 139, 141, 144, 145, 147, 150, 154, 157, 159, 161, 162, 163, 164, 165, 171, 172, 177, 178, 179, 181, 183, 184]}}
+
+[14:00:51] 4 workers ready
+
+=================== [14:00:51] DESIGN B: DONE ===================
+Coordinator http://localhost:7000: design B
+worker                 url                    roles                    alive  pool   version  readiness
+pc1                    http://10.22.146.87:7100 ["ingest","index","search"] true   true   450      ready
+pc2                    http://10.22.146.91:7100 ["ingest","index","search"] true   true   450      ready
+pc3                    http://10.22.146.80:7100 ["ingest","index","search"] true   true   450      ready
+pc4                    http://10.22.146.90:7100 ["ingest","index","search"] true   true   450      ready
+Tasks: {"PENDING":0,"INGESTED":0,"INDEXED":450,"FAILED":0}
+Gateway pool: [{"worker_id":"pc1","url":"http://10.22.146.87:7100","ejected":false},{"worker_id":"pc2","url":"http://10.22.146.91:7100","ejected":false},{"worker_id":"pc3","url":"http://10.22.146.80:7100","ejected":false},{"worker_id":"pc4","url":"http://10.22.146.90:7100","ejected":false}]

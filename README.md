@@ -11,7 +11,8 @@ purpose to compare availability and data integrity.
 - **Demonstration video:** `<add the unlisted YouTube link here>` — *[Stage 3] Search Engine Project – Calima Data (ULPGC)*
 - **Report:** [docs/REPORT.md](docs/REPORT.md) (PDF in the virtual campus)
 - **Design decisions:** [docs/DECISIONS.md](docs/DECISIONS.md)
-- **Lab procedure, step by step (Spanish):** [docs/GUIA_LABORATORIO.md](docs/GUIA_LABORATORIO.md)
+- **Lab procedure, step by step (Spanish):** [docs/PASOS_LABORATORIO.md](docs/PASOS_LABORATORIO.md) (the one used in the lab session; [docs/GUIA_LABORATORIO.md](docs/GUIA_LABORATORIO.md) is the generic version)
+- **Results of the lab session (11 Dec 2026):** [results/lab/](results/lab/), tables in [results/lab/figures/tables.md](results/lab/figures/tables.md)
 
 ## Contents
 
@@ -163,6 +164,20 @@ start them a few seconds apart. If the lab network needs it, list the members ex
 The full procedure, with the order of the experiments, timings and what to film, is in
 [docs/GUIA_LABORATORIO.md](docs/GUIA_LABORATORIO.md).
 
+### How the lab session was actually run
+
+In the session of 11 December 2026 a laptop on the lab network (by cable) was the infrastructure
+machine and four lab PCs were the workers (hosts and IPs in section 2.1 of the report). To avoid typing
+on five machines, each PC ran a small agent, [scripts/lab/agent-template.ps1](scripts/lab/agent-template.ps1),
+started once with `irm http://<INFRA>:8000/pcN.txt | iex`. The agent downloads a JDK and the lab
+package from the infrastructure machine (`python -m http.server 8000`), then polls
+`http://<INFRA>:8000/control/pcN.txt` every 2 s and starts the design-A or design-B worker, or stops it,
+when that file says `A`, `B` or `off`. [scripts/lab/run_design.sh](scripts/lab/run_design.sh) then ran
+every experiment of one design unattended, changing the number of workers through those control files;
+its logs are in `results/lab/driver-logs/`. [scripts/lab/video_A.ps1](scripts/lab/video_A.ps1) and
+[video_B.ps1](scripts/lab/video_B.ps1) are the guided demonstrations filmed for the video, and
+[build_video.py](scripts/lab/build_video.py) assembled it. Exact steps: [docs/PASOS_LABORATORIO.md](docs/PASOS_LABORATORIO.md).
+
 ## Run the experiments
 
 All experiments are commands of `tools.jar`, run on the infrastructure machine. Each one writes
@@ -189,6 +204,9 @@ Main parameters (defaults in brackets): `bench`: `BOOKS` [300], `EXTRA_BOOKS` [2
 
 The course's load-testing client also works against the gateway:
 `java -jar workload/course-client/load-test.jar http://<INFRA>:8080` (it calls `/documents/<w1>+<w2>`).
+The jar distributed in the virtual campus fails on JDK 17 (`NoClassDefFoundError: sun/misc/IOUtils`);
+the one in this repository is recompiled from the course's unchanged JDK 9+ source, see
+[workload/course-client/README.md](workload/course-client/README.md).
 
 ## API: public routes and internal endpoints
 
@@ -248,6 +266,12 @@ A run ID is `<kind>-<design>-<label>-<date>-<time>`, for example `bench-A-4nodes
 `python scripts/plot_results.py` draws every figure from `results/runs/` and writes
 `results/figures/runs_used.csv`, the map from each figure to the run IDs behind it.
 
+**The report's results are in `results/lab/`**, from the lab session of 11 December 2026 (four lab PCs as
+workers): `results/lab/runs/` (22 runs and `index.csv`), `results/lab/figures/` (charts, `tables.md`,
+`runs_used.csv`, drawn with `python scripts/plot_results.py --results results/lab`) and
+`results/lab/driver-logs/`. The per-request logs of the benchmarks (`search_requests.csv`, 26–48 MB each)
+are stored gzipped; no script reads them.
+
 Runs under `results/pilot/` were made on one laptop (several worker processes on one computer). They
 validate the tooling and are **process scaling**, not cluster results.
 
@@ -281,7 +305,7 @@ worker/        pipeline threads, document store, design A (LocalReplica), design
 tools/         lab tool: Gutenberg stand-in, corpus, matrix, trace, bench, chaos, integrity
 deploy/        designA/ and designB/: the configuration of each process
 workload/      corpus_ids.txt, queries.txt, words.txt (from the course client)
-scripts/       local_cluster.py, make_queries.py, plot_results.py, build_pdf.py
-docs/          REPORT.md, DECISIONS.md, GUIA_LABORATORIO.md, figures/
-results/       raw results and figures
+scripts/       local_cluster.py, make_queries.py, plot_results.py, build_pdf.py; lab/: agent, driver, video
+docs/          REPORT.md, DECISIONS.md, GUIA_LABORATORIO.md, PASOS_LABORATORIO.md, figures/
+results/       lab/ (the report's results), pilot/ (one-laptop validation)
 ```

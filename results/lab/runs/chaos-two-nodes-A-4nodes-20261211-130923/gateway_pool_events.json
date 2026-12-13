@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "at_ms": 1796994592712,
+      "event": "eject",
+      "worker_id": "pc3",
+      "url": "http://10.22.146.80:7100",
+      "source": "gateway: HttpConnectTimeoutException"
+    },
+    {
+      "at_ms": 1796994592908,
+      "event": "eject",
+      "worker_id": "pc4",
+      "url": "http://10.22.146.90:7100",
+      "source": "gateway: HttpConnectTimeoutException"
+    },
+    {
+      "at_ms": 1796994594467,
+      "event": "leave",
+      "worker_id": "pc3",
+      "url": "http://10.22.146.80:7100",
+      "source": "registry"
+    },
+    {
+      "at_ms": 1796994594467,
+      "event": "leave",
+      "worker_id": "pc4",
+      "url": "http://10.22.146.90:7100",
+      "source": "registry"
+    },
+    {
+      "at_ms": 1796994655714,
+      "event": "join",
+      "worker_id": "pc4",
+      "url": "http://10.22.146.90:7100",
+      "source": "registry"
+    },
+    {
+      "at_ms": 1796994663414,
+      "event": "join",
+      "worker_id": "pc3",
+      "url": "http://10.22.146.80:7100",
+      "source": "registry"
+    }
+  ]
+}

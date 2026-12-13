@@ -1,0 +1,85 @@
+[main] INFO io.javalin.Javalin - Starting Javalin ...
+[main] INFO org.eclipse.jetty.server.Server - jetty-11.0.20; built: 2024-01-29T21:04:22.394Z; git: 922f8dc188f7011e60d0361de585fd4ac4d63064; jvm 17.0.20.1+1
+[main] INFO org.eclipse.jetty.server.session.DefaultSessionIdManager - Session workerName=node0
+[main] INFO org.eclipse.jetty.server.handler.ContextHandler - Started o.e.j.s.ServletContextHandler@38af9828{/,null,AVAILABLE}
+[main] INFO org.eclipse.jetty.server.AbstractConnector - Started ServerConnector@7d4f9aae{HTTP/1.1, (http/1.1)}{0.0.0.0:7000}
+[main] INFO org.eclipse.jetty.server.Server - Started Server@53fe15ff{STARTING}[11.0.20,sto=0] @1848ms
+[main] INFO io.javalin.Javalin - Javalin started in 263ms \o/
+[main] INFO io.javalin.Javalin - Listening on http://localhost:7000/
+[main] INFO io.javalin.Javalin - You are running Javalin 6.1.3 (released March 2, 2024. Your Javalin version is 1013 days old. Consider checking for a newer version.).
+[main] INFO com.calima.search.coordinator.CoordinatorApp - Coordinator for design A listening on port 7000
+[qtp1540374340-35] INFO com.calima.search.coordinator.Registry - Worker pc1 registered at http://10.22.146.87:7100 with roles [ingest, index, search]
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc1 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc1 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc1 declared dead after 3 failed checks
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc1 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc1 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc1 declared dead after 3 failed checks
+[qtp1540374340-30] INFO com.calima.search.coordinator.Registry - Worker pc3 registered at http://10.22.146.80:7100 with roles [ingest, index, search]
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc1 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc3 (ready)
+[qtp1540374340-35] INFO com.calima.search.coordinator.Registry - Worker pc2 registered at http://10.22.146.91:7100 with roles [ingest, index, search]
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc2 (ready)
+[qtp1540374340-41] INFO com.calima.search.coordinator.Registry - Worker pc4 registered at http://10.22.146.90:7100 with roles [ingest, index, search]
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc4 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc1 (not ready: search role not assigned)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc1 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc4 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc4 declared dead after 3 failed checks
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc4 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc3 (not ready: has not reached the index log yet)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc3 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc4 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc4 declared dead after 3 failed checks
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc2 (not ready: has not reached the index log yet)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc2 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc3 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc3 declared dead after 3 failed checks
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc2 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc2 declared dead after 3 failed checks
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc1 (not ready: has not reached the index log yet)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc1 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc3 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc4 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc2 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc2 (not ready: has not reached the index log yet)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc2 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc4 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc4 declared dead after 3 failed checks
+[health-check] WARN com.calima.search.coordinator.CoordinatorApp - Released the claims of pc4 on books [219, 227, 228]
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc4 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc4 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc4 declared dead after 3 failed checks
+[health-check] WARN com.calima.search.coordinator.CoordinatorApp - Released the claims of pc4 on books [293, 297]
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc4 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc4 (2 failed checks)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc3 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc4 declared dead after 3 failed checks
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc3 declared dead after 3 failed checks
+[health-check] WARN com.calima.search.coordinator.CoordinatorApp - Released the claims of pc4 on books [292, 298, 299, 309]
+[health-check] WARN com.calima.search.coordinator.CoordinatorApp - Released the claims of pc3 on books [283, 293, 310, 311]
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc4 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc3 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc4 (2 failed checks)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc3 (2 failed checks)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc2 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc3 declared dead after 3 failed checks
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc2 declared dead after 3 failed checks
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc4 declared dead after 3 failed checks
+[health-check] WARN com.calima.search.coordinator.CoordinatorApp - Released the claims of pc3 on books [292, 296, 308]
+[health-check] WARN com.calima.search.coordinator.CoordinatorApp - Released the claims of pc2 on books [295, 303, 310]
+[health-check] WARN com.calima.search.coordinator.CoordinatorApp - Released the claims of pc4 on books [288, 289, 307, 311]
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc1 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc1 declared dead after 3 failed checks
+[health-check] WARN com.calima.search.coordinator.CoordinatorApp - Released the claims of pc1 on books [305, 314]
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc1 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc4 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc2 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc3 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc2 (not ready: search role not assigned)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc2 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc1 (not ready: catching up: oldest missing update is 5367 ms old (limit 5000 ms))
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc1 (ready)
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: removed pc4 (2 failed checks)
+[health-check] WARN com.calima.search.coordinator.Registry - Worker pc4 declared dead after 3 failed checks
+[health-check] INFO com.calima.search.coordinator.Registry - Search pool: added pc4 (ready)

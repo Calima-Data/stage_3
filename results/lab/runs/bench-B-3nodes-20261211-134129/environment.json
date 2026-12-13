@@ -1,0 +1,221 @@
+{
+  "coordinator": {
+    "service": "coordinator",
+    "status": "running",
+    "instance": "11404@LAPTOP-AJIV34T3",
+    "http_threads": 64,
+    "design": "B",
+    "now_ms": 1796996489755,
+    "doc_replicas": 2,
+    "metrics": {
+      "process_cpu": 0.01,
+      "host_cpu": 0.05,
+      "host_memory_total_mb": 15741,
+      "host_memory_free_mb": 5686,
+      "cores": 16,
+      "heap_used_mb": 69,
+      "heap_committed_mb": 246,
+      "heap_max_mb": 3936,
+      "jvm_threads": 62,
+      "net_rx_bytes": 1226502369,
+      "net_tx_bytes": 32678961,
+      "sampled_at_ms": 1796996489755
+    }
+  },
+  "coordinator_clock_offset_ms": 0,
+  "gateway": {
+    "service": "gateway",
+    "status": "running",
+    "instance": "30512@LAPTOP-AJIV34T3",
+    "http_threads": 128,
+    "gateway_id": "gw-60956"
+  },
+  "gateway_pool": {
+    "now_ms": 1796996489765,
+    "last_refresh_at": 1796996489294,
+    "coordinator_reachable": true,
+    "backends": [
+      {
+        "worker_id": "pc1",
+        "url": "http://10.22.146.87:7100",
+        "ejected": false
+      },
+      {
+        "worker_id": "pc2",
+        "url": "http://10.22.146.91:7100",
+        "ejected": false
+      },
+      {
+        "worker_id": "pc3",
+        "url": "http://10.22.146.80:7100",
+        "ejected": false
+      }
+    ]
+  },
+  "workers": [
+    {
+      "worker_id": "pc1",
+      "url": "http://10.22.146.87:7100",
+      "hostname": "PC-1423",
+      "alive": true,
+      "roles": [
+        "ingest",
+        "index",
+        "search"
+      ],
+      "registration": {
+        "worker_id": "pc1",
+        "url": "http://10.22.146.87:7100",
+        "host": "10.22.146.87",
+        "hostname": "PC-1423",
+        "design": "B",
+        "pid": 8640,
+        "threads": {
+          "http": 64,
+          "ingest": 2,
+          "index": 2
+        },
+        "cores": 8,
+        "max_heap_mb": 1024,
+        "data_dir": "C:\\stage3\\stage3\\data\\worker",
+        "hazelcast": "10.22.146.87:5701",
+        "roles": [
+          "ingest",
+          "index",
+          "search"
+        ]
+      },
+      "threads": {
+        "http": 64,
+        "ingest": 2,
+        "index": 2
+      },
+      "metrics": {
+        "process_cpu": 0.003,
+        "host_cpu": 0.012,
+        "host_memory_total_mb": 16256,
+        "host_memory_free_mb": 8654,
+        "cores": 8,
+        "heap_used_mb": 426,
+        "heap_committed_mb": 714,
+        "heap_max_mb": 1024,
+        "jvm_threads": 159,
+        "net_rx_bytes": 2585692482,
+        "net_tx_bytes": 3885924376,
+        "sampled_at_ms": 1796996489103
+      }
+    },
+    {
+      "worker_id": "pc2",
+      "url": "http://10.22.146.91:7100",
+      "hostname": "PC-1427",
+      "alive": true,
+      "roles": [
+        "ingest",
+        "index",
+        "search"
+      ],
+      "registration": {
+        "worker_id": "pc2",
+        "url": "http://10.22.146.91:7100",
+        "host": "10.22.146.91",
+        "hostname": "PC-1427",
+        "design": "B",
+        "pid": 13272,
+        "threads": {
+          "http": 64,
+          "ingest": 2,
+          "index": 2
+        },
+        "cores": 12,
+        "max_heap_mb": 1024,
+        "data_dir": "C:\\stage3\\stage3\\data\\worker",
+        "hazelcast": "10.22.146.91:5701",
+        "roles": [
+          "ingest",
+          "index",
+          "search"
+        ]
+      },
+      "threads": {
+        "http": 64,
+        "ingest": 2,
+        "index": 2
+      },
+      "metrics": {
+        "process_cpu": 0.003,
+        "host_cpu": 0.025,
+        "host_memory_total_mb": 32598,
+        "host_memory_free_mb": 25526,
+        "cores": 12,
+        "heap_used_mb": 338,
+        "heap_committed_mb": 736,
+        "heap_max_mb": 1024,
+        "jvm_threads": 181,
+        "net_rx_bytes": 4199404954,
+        "net_tx_bytes": 1743967700,
+        "sampled_at_ms": 1796996488943
+      }
+    },
+    {
+      "worker_id": "pc3",
+      "url": "http://10.22.146.80:7100",
+      "hostname": "PC-1416",
+      "alive": true,
+      "roles": [
+        "ingest",
+        "index",
+        "search"
+      ],
+      "registration": {
+        "worker_id": "pc3",
+        "url": "http://10.22.146.80:7100",
+        "host": "10.22.146.80",
+        "hostname": "PC-1416",
+        "design": "B",
+        "pid": 7644,
+        "threads": {
+          "http": 64,
+          "ingest": 2,
+          "index": 2
+        },
+        "cores": 8,
+        "max_heap_mb": 1024,
+        "data_dir": "C:\\stage3\\stage3\\data\\worker",
+        "hazelcast": "10.22.146.80:5701",
+        "roles": [
+          "ingest",
+          "index",
+          "search"
+        ]
+      },
+      "threads": {
+        "http": 64,
+        "ingest": 2,
+        "index": 2
+      },
+      "metrics": {
+        "process_cpu": 0.002,
+        "host_cpu": 0.054,
+        "host_memory_total_mb": 16256,
+        "host_memory_free_mb": 11463,
+        "cores": 8,
+        "heap_used_mb": 539,
+        "heap_committed_mb": 688,
+        "heap_max_mb": 1024,
+        "jvm_threads": 146,
+        "net_rx_bytes": 3887121236,
+        "net_tx_bytes": 4219997174,
+        "sampled_at_ms": 1796996489205
+      }
+    }
+  ],
+  "runner": {
+    "hostname": "LAPTOP-AJIV34T3",
+    "java": "17.0.20.1",
+    "os": "Windows 11 10.0",
+    "cores": 16
+  },
+  "physical_hosts_with_workers": 3,
+  "worker_processes": 3
+}

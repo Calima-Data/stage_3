@@ -1,0 +1,74 @@
+{
+  "events": [
+    {
+      "at_ms": 1796997385210,
+      "event": "eject",
+      "worker_id": "pc3",
+      "url": "http://10.22.146.80:7100",
+      "source": "gateway: HttpConnectTimeoutException"
+    },
+    {
+      "at_ms": 1796997385240,
+      "event": "eject",
+      "worker_id": "pc4",
+      "url": "http://10.22.146.90:7100",
+      "source": "gateway: HttpConnectTimeoutException"
+    },
+    {
+      "at_ms": 1796997386549,
+      "event": "leave",
+      "worker_id": "pc3",
+      "url": "http://10.22.146.80:7100",
+      "source": "registry"
+    },
+    {
+      "at_ms": 1796997386549,
+      "event": "leave",
+      "worker_id": "pc4",
+      "url": "http://10.22.146.90:7100",
+      "source": "registry"
+    },
+    {
+      "at_ms": 1796997389192,
+      "event": "eject",
+      "worker_id": "pc1",
+      "url": "http://10.22.146.87:7100",
+      "source": "gateway: HttpTimeoutException"
+    },
+    {
+      "at_ms": 1796997389237,
+      "event": "eject",
+      "worker_id": "pc2",
+      "url": "http://10.22.146.91:7100",
+      "source": "gateway: HttpTimeoutException"
+    },
+    {
+      "at_ms": 1796997389737,
+      "event": "eject",
+      "worker_id": "pc3",
+      "url": "http://10.22.146.80:7100",
+      "source": "gateway: HttpConnectTimeoutException"
+    },
+    {
+      "at_ms": 1796997390248,
+      "event": "eject",
+      "worker_id": "pc4",
+      "url": "http://10.22.146.90:7100",
+      "source": "gateway: HttpConnectTimeoutException"
+    },
+    {
+      "at_ms": 1796997436505,
+      "event": "join",
+      "worker_id": "pc3",
+      "url": "http://10.22.146.80:7100",
+      "source": "registry"
+    },
+    {
+      "at_ms": 1796997436505,
+      "event": "join",
+      "worker_id": "pc4",
+      "url": "http://10.22.146.90:7100",
+      "source": "registry"
+    }
+  ]
+}

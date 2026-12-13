@@ -1,0 +1,179 @@
+{
+  "run_id": "chaos-one-node-A-4nodes-20261211-130630",
+  "design": "A",
+  "label": "4nodes",
+  "scenario": "one-node",
+  "fault_type": "controlled process stop of the worker (supervisor restart after DOWN_S)",
+  "victims": [
+    "pc4"
+  ],
+  "victim_hosts": [
+    "http://10.22.146.90:7100"
+  ],
+  "concurrent_node_losses": 1,
+  "declared_tolerance": 1,
+  "limit_test": false,
+  "parameters": {
+    "before_s": 20,
+    "down_s": 40,
+    "after_s": 30,
+    "rate": 40,
+    "ingest_books": 300,
+    "base_books": 150
+  },
+  "timeline_ms": {
+    "load_start": 0,
+    "books_submitted": 18074,
+    "fault": 20077,
+    "victims_out_of_pool": 22732,
+    "victims_ready_again": 83739,
+    "pipeline_done": 113743
+  },
+  "availability": {
+    "before": {
+      "requests": 801,
+      "successful": 801,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 20.003,
+      "qps": 40.04,
+      "mean_ms": 5.5,
+      "p50_ms": 5.1,
+      "p95_ms": 7.9,
+      "p99_ms": 13.05,
+      "max_ms": 60.91,
+      "served_by": {
+        "pc3": 201,
+        "pc4": 200,
+        "pc1": 200,
+        "pc2": 200
+      }
+    },
+    "during": {
+      "requests": 2547,
+      "successful": 2547,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 63.65,
+      "qps": 40.02,
+      "mean_ms": 8.16,
+      "p50_ms": 4.98,
+      "p95_ms": 6.62,
+      "p99_ms": 20.01,
+      "max_ms": 1004.3,
+      "served_by": {
+        "pc4": 2,
+        "pc1": 855,
+        "pc2": 845,
+        "pc3": 845
+      }
+    },
+    "after": {
+      "requests": 1200,
+      "successful": 1200,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 29.975,
+      "qps": 40.03,
+      "mean_ms": 5.11,
+      "p50_ms": 5.0,
+      "p95_ms": 6.82,
+      "p99_ms": 8.2,
+      "max_ms": 23.16,
+      "served_by": {
+        "pc3": 300,
+        "pc1": 301,
+        "pc2": 300,
+        "pc4": 299
+      }
+    },
+    "failed_requests_total": 0,
+    "seconds_with_no_successful_answer": [],
+    "longest_outage_s": 0,
+    "continuously_available": true,
+    "first_failure_after_fault_ms": null,
+    "last_failure_after_fault_ms": null,
+    "victim_serves_again_after_fault_ms": {
+      "pc4": 63803
+    }
+  },
+  "detection_and_takeover": {
+    "detection": {
+      "pc4": {
+        "pool_leave_after_ms": 1969,
+        "declared_dead_after_ms": 2973,
+        "alive_again_after_ms": 49374,
+        "pool_join_after_ms": 63484,
+        "gateway_stops_routing_after_ms": 1198
+      }
+    },
+    "tasks_taken_over": [
+      {
+        "book_id": 293,
+        "claimed_after_fault_ms": 3500,
+        "new_worker": "pc3",
+        "task": "index",
+        "released_after_fault_ms": 2973
+      },
+      {
+        "book_id": 297,
+        "claimed_after_fault_ms": 3517,
+        "new_worker": "pc3",
+        "task": "index",
+        "released_after_fault_ms": 2973
+      }
+    ],
+    "released_never_reclaimed": [],
+    "event_counts": {
+      "claim_ingest": 300,
+      "ingested": 300,
+      "claim_index": 302,
+      "indexed": 300,
+      "pool_leave": 1,
+      "dead": 1,
+      "released": 2,
+      "alive": 1,
+      "pool_join": 1
+    }
+  },
+  "integrity": {
+    "no_data_loss_observed": true,
+    "tasks_not_indexed": {},
+    "documents": {
+      "acknowledged": 450,
+      "with_all_2_copies": 438,
+      "under_replicated": 12,
+      "temporarily_inaccessible": 0,
+      "lost": 0,
+      "lost_ids": []
+    },
+    "query_results_equal_reference": true,
+    "index": {
+      "acknowledged_updates": 450,
+      "per_backend": {
+        "pc1": {
+          "wrong_word_count": 0,
+          "missing": 0,
+          "present": 450
+        },
+        "pc2": {
+          "wrong_word_count": 0,
+          "missing": 0,
+          "present": 450
+        },
+        "pc3": {
+          "wrong_word_count": 0,
+          "missing": 0,
+          "present": 450
+        },
+        "pc4": {
+          "wrong_word_count": 0,
+          "missing": 0,
+          "present": 450
+        }
+      },
+      "books_missing_somewhere": 0,
+      "missing_ids": []
+    }
+  }
+}

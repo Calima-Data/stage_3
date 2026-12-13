@@ -1,0 +1,16 @@
+{
+  "books": 300,
+  "extra_books": 200,
+  "concurrency": [
+    4,
+    16
+  ],
+  "repetitions": 3,
+  "warmup_s": 5,
+  "window_s": 20,
+  "mixed_clients": 16,
+  "markers": 5,
+  "queries": 100,
+  "search_timeout_ms": 5000,
+  "label": "2nodes"
+}

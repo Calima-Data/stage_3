@@ -1,0 +1,193 @@
+{
+  "run_id": "chaos-one-node-B-video-20261211-133429",
+  "design": "B",
+  "label": "video",
+  "scenario": "one-node",
+  "fault_type": "controlled process stop of the worker (supervisor restart after DOWN_S)",
+  "victims": [
+    "pc4"
+  ],
+  "victim_hosts": [
+    "http://10.22.146.90:7100"
+  ],
+  "concurrent_node_losses": 1,
+  "declared_tolerance": 1,
+  "limit_test": false,
+  "parameters": {
+    "before_s": 20,
+    "down_s": 40,
+    "after_s": 30,
+    "rate": 40,
+    "ingest_books": 300,
+    "base_books": 150
+  },
+  "timeline_ms": {
+    "load_start": 0,
+    "books_submitted": 18035,
+    "fault": 20037,
+    "victims_out_of_pool": 22472,
+    "victims_ready_again": 71328,
+    "pipeline_done": 101331
+  },
+  "availability": {
+    "before": {
+      "requests": 801,
+      "successful": 801,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 19.999,
+      "qps": 40.05,
+      "mean_ms": 8.38,
+      "p50_ms": 6.14,
+      "p95_ms": 19.34,
+      "p99_ms": 51.92,
+      "max_ms": 94.84,
+      "served_by": {
+        "pc1": 201,
+        "pc2": 200,
+        "pc3": 200,
+        "pc4": 200
+      }
+    },
+    "during": {
+      "requests": 2052,
+      "successful": 2047,
+      "errors": 0,
+      "timeouts": 5,
+      "window_s": 51.277,
+      "qps": 39.92,
+      "mean_ms": 261.15,
+      "p50_ms": 5.14,
+      "p95_ms": 2560.19,
+      "p99_ms": 4563.98,
+      "max_ms": 4965.37,
+      "served_by": {
+        "pc2": 810,
+        "pc3": 615,
+        "pc4": 2,
+        "pc1": 620
+      }
+    },
+    "after": {
+      "requests": 1200,
+      "successful": 1200,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 29.976,
+      "qps": 40.03,
+      "mean_ms": 5.3,
+      "p50_ms": 4.98,
+      "p95_ms": 8.09,
+      "p99_ms": 11.23,
+      "max_ms": 35.6,
+      "served_by": {
+        "pc2": 300,
+        "pc3": 300,
+        "pc4": 300,
+        "pc1": 300
+      }
+    },
+    "failed_requests_total": 5,
+    "seconds_with_no_successful_answer": [],
+    "longest_outage_s": 0,
+    "continuously_available": false,
+    "first_failure_after_fault_ms": 162,
+    "last_failure_after_fault_ms": 288,
+    "victim_serves_again_after_fault_ms": {
+      "pc4": 51263
+    }
+  },
+  "detection_and_takeover": {
+    "detection": {
+      "pc4": {
+        "pool_leave_after_ms": 1786,
+        "declared_dead_after_ms": 2795,
+        "alive_again_after_ms": 49161,
+        "pool_join_after_ms": 51175,
+        "gateway_stops_routing_after_ms": 1208
+      }
+    },
+    "tasks_taken_over": [
+      {
+        "book_id": 296,
+        "claimed_after_fault_ms": 3768,
+        "new_worker": "pc1",
+        "task": "ingest",
+        "released_after_fault_ms": 2795
+      },
+      {
+        "book_id": 313,
+        "claimed_after_fault_ms": 3795,
+        "new_worker": "pc1",
+        "task": "ingest",
+        "released_after_fault_ms": 2795
+      },
+      {
+        "book_id": 276,
+        "claimed_after_fault_ms": 5259,
+        "new_worker": "pc3",
+        "task": "index",
+        "released_after_fault_ms": 2795
+      },
+      {
+        "book_id": 280,
+        "claimed_after_fault_ms": 5272,
+        "new_worker": "pc1",
+        "task": "index",
+        "released_after_fault_ms": 2795
+      }
+    ],
+    "released_never_reclaimed": [],
+    "event_counts": {
+      "claim_ingest": 302,
+      "ingested": 300,
+      "claim_index": 302,
+      "indexed": 300,
+      "pool_leave": 1,
+      "dead": 1,
+      "released": 4,
+      "alive": 1,
+      "pool_join": 1
+    }
+  },
+  "integrity": {
+    "no_data_loss_observed": true,
+    "tasks_not_indexed": {},
+    "documents": {
+      "acknowledged": 450,
+      "with_all_2_copies": 438,
+      "under_replicated": 12,
+      "temporarily_inaccessible": 0,
+      "lost": 0,
+      "lost_ids": []
+    },
+    "query_results_equal_reference": true,
+    "index": {
+      "acknowledged_updates": 450,
+      "per_backend": {
+        "pc1": {
+          "present": 450,
+          "wrong_word_count": 0,
+          "missing": 0
+        },
+        "pc2": {
+          "present": 450,
+          "wrong_word_count": 0,
+          "missing": 0
+        },
+        "pc3": {
+          "present": 450,
+          "wrong_word_count": 0,
+          "missing": 0
+        },
+        "pc4": {
+          "present": 450,
+          "wrong_word_count": 0,
+          "missing": 0
+        }
+      },
+      "books_missing_somewhere": 0,
+      "missing_ids": []
+    }
+  }
+}

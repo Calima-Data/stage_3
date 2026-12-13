@@ -1,0 +1,186 @@
+{
+  "run_id": "chaos-one-node-A-4nodes-20261211-130340",
+  "design": "A",
+  "label": "4nodes",
+  "scenario": "one-node",
+  "fault_type": "controlled process stop of the worker (supervisor restart after DOWN_S)",
+  "victims": [
+    "pc4"
+  ],
+  "victim_hosts": [
+    "http://10.22.146.90:7100"
+  ],
+  "concurrent_node_losses": 1,
+  "declared_tolerance": 1,
+  "limit_test": false,
+  "parameters": {
+    "ingest_books": 300,
+    "base_books": 150,
+    "before_s": 20,
+    "down_s": 40,
+    "after_s": 30,
+    "rate": 40
+  },
+  "timeline_ms": {
+    "load_start": 0,
+    "books_submitted": 18074,
+    "fault": 20088,
+    "victims_out_of_pool": 22573,
+    "victims_ready_again": 84540,
+    "pipeline_done": 114543
+  },
+  "availability": {
+    "before": {
+      "requests": 801,
+      "successful": 801,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 20.0,
+      "qps": 40.05,
+      "mean_ms": 14.17,
+      "p50_ms": 5.54,
+      "p95_ms": 8.3,
+      "p99_ms": 302.62,
+      "max_ms": 1109.62,
+      "served_by": {
+        "pc3": 201,
+        "pc4": 200,
+        "pc1": 200,
+        "pc2": 200
+      }
+    },
+    "during": {
+      "requests": 2579,
+      "successful": 2579,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 64.439,
+      "qps": 40.02,
+      "mean_ms": 8.2,
+      "p50_ms": 5.07,
+      "p95_ms": 7.41,
+      "p99_ms": 18.6,
+      "max_ms": 1021.98,
+      "served_by": {
+        "pc4": 2,
+        "pc1": 866,
+        "pc2": 856,
+        "pc3": 855
+      }
+    },
+    "after": {
+      "requests": 1200,
+      "successful": 1200,
+      "errors": 0,
+      "timeouts": 0,
+      "window_s": 29.975,
+      "qps": 40.03,
+      "mean_ms": 5.28,
+      "p50_ms": 5.14,
+      "p95_ms": 7.06,
+      "p99_ms": 8.64,
+      "max_ms": 21.25,
+      "served_by": {
+        "pc3": 301,
+        "pc1": 301,
+        "pc2": 302,
+        "pc4": 296
+      }
+    },
+    "failed_requests_total": 0,
+    "seconds_with_no_successful_answer": [],
+    "longest_outage_s": 0,
+    "continuously_available": true,
+    "first_failure_after_fault_ms": null,
+    "last_failure_after_fault_ms": null,
+    "victim_serves_again_after_fault_ms": {
+      "pc4": 64891
+    }
+  },
+  "detection_and_takeover": {
+    "detection": {
+      "pc4": {
+        "pool_leave_after_ms": 1892,
+        "declared_dead_after_ms": 2906,
+        "alive_again_after_ms": 49279,
+        "pool_join_after_ms": 64434,
+        "gateway_stops_routing_after_ms": 1204
+      }
+    },
+    "tasks_taken_over": [
+      {
+        "task": "index",
+        "released_after_fault_ms": 2906,
+        "book_id": 219,
+        "claimed_after_fault_ms": 3525,
+        "new_worker": "pc1"
+      },
+      {
+        "task": "ingest",
+        "released_after_fault_ms": 2906,
+        "book_id": 227,
+        "claimed_after_fault_ms": 3743,
+        "new_worker": "pc3"
+      },
+      {
+        "task": "ingest",
+        "released_after_fault_ms": 2906,
+        "book_id": 228,
+        "claimed_after_fault_ms": 3786,
+        "new_worker": "pc3"
+      }
+    ],
+    "released_never_reclaimed": [],
+    "event_counts": {
+      "claim_ingest": 302,
+      "ingested": 300,
+      "claim_index": 301,
+      "indexed": 300,
+      "pool_leave": 1,
+      "dead": 1,
+      "released": 3,
+      "alive": 1,
+      "pool_join": 1
+    }
+  },
+  "integrity": {
+    "index": {
+      "acknowledged_updates": 450,
+      "per_backend": {
+        "pc1": {
+          "present": 450,
+          "wrong_word_count": 0,
+          "missing": 0
+        },
+        "pc2": {
+          "present": 450,
+          "wrong_word_count": 0,
+          "missing": 0
+        },
+        "pc3": {
+          "present": 450,
+          "wrong_word_count": 0,
+          "missing": 0
+        },
+        "pc4": {
+          "present": 450,
+          "wrong_word_count": 0,
+          "missing": 0
+        }
+      },
+      "books_missing_somewhere": 0,
+      "missing_ids": []
+    },
+    "no_data_loss_observed": true,
+    "tasks_not_indexed": {},
+    "documents": {
+      "acknowledged": 450,
+      "with_all_2_copies": 439,
+      "under_replicated": 11,
+      "temporarily_inaccessible": 0,
+      "lost": 0,
+      "lost_ids": []
+    },
+    "query_results_equal_reference": true
+  }
+}
