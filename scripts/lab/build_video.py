@@ -32,49 +32,49 @@ MONO = r"C:\Windows\Fonts\consola.ttf"
 # (speaker, image spec, narration)
 SEGMENTS = [
     (1, ("slide", "title"),
-     "Hola, somos el grupo Calima Data y este es el Stage 3 del proyecto del buscador. "
-     "Hemos llevado el buscador del Stage 2 a un clúster de cuatro ordenadores del laboratorio y hemos comparado dos diseños. "
-     "En el diseño A, cada ordenador guarda una copia completa del índice y la mantiene al día con un registro de actualizaciones del coordinador. "
-     "En el diseño B, hay un único índice repartido en la memoria de los cuatro ordenadores con Hazelcast, "
-     "y cada trozo tiene una copia de seguridad en otro ordenador."),
+     "Hi, we are Calima Data, and this is Stage 3 of our search engine project. "
+     "We moved the Stage 2 search engine onto a cluster of four lab computers and compared two designs. "
+     "In design A, every computer keeps a full copy of the index and keeps it up to date from an update log held by the coordinator. "
+     "In design B, there is a single index split across the memory of the four computers with Hazelcast, "
+     "and every piece has a backup copy on another computer."),
     (1, ("crop", "A_129.png", 0, 30, 1280, 720),
-     "Este es el diseño A desplegado. Hay cuatro workers, de pc1 a pc4, y cada uno está en un ordenador físico distinto: "
-     "se ve en la columna url, con la IP de cada máquina. Los cuatro están vivos, en el grupo de búsqueda y listos. "
-     "El portátil hace de infraestructura: el coordinador reparte las tareas y comprueba cada segundo que los workers responden, "
-     "y el gateway recibe las búsquedas y las reparte entre ellos."),
+     "This is design A deployed. There are four workers, pc1 to pc4, and each one runs on a different physical computer: "
+     "you can see it in the url column, with each machine's IP address. All four are alive, in the search pool and ready. "
+     "The laptop is the infrastructure machine: the coordinator hands out tasks and checks every second that the workers respond, "
+     "and the gateway receives the searches and spreads them across the workers."),
     (2, ("crop", "A_222.png", 0, 490, 960, 540),
-     "Ahora probamos el descubrimiento de servicios. El gateway solo envía búsquedas a las instancias que el registro marca como listas. "
-     "Si a pc2 le quitamos el rol de búsqueda, sale del grupo y quedan tres. "
-     "Cuando se lo devolvemos, pasa su comprobación de readiness y vuelve a recibir búsquedas, sin reiniciar nada."),
+     "Now we test service discovery. The gateway only sends searches to instances that the registry marks as ready. "
+     "If we remove the search role from pc2, it leaves the pool and three remain. "
+     "When we give it back, it passes its readiness check and receives searches again, without restarting anything."),
     (2, ("crop", "A_285.png", 0, 200, 960, 540),
-     "Ahora, un fallo real. Con búsquedas en marcha, cuarenta por segundo, desenchufamos el cable de red de PC4. "
-     "En uno o dos segundos el gateway deja de enviarle búsquedas, y a los tres segundos el coordinador lo declara caído."),
+     "Now, a real failure. With searches running at forty per second, we unplug PC4's network cable. "
+     "Within one or two seconds the gateway stops sending it searches, and after three seconds the coordinator declares it dead."),
     (2, ("crop", "A_490.png", 0, 30, 1280, 720),
-     "Mientras PC4 estaba desconectado, se atendieron más de tres mil quinientas búsquedas sin ningún error, "
-     "porque las otras tres réplicas tienen el índice completo. Al volver a enchufar el cable, PC4 se registra solo, "
-     "se pone al día con el registro de actualizaciones y vuelve al grupo de búsqueda."),
+     "While PC4 was disconnected, more than three thousand five hundred searches were answered without a single error, "
+     "because the other three replicas hold the full index. When we plug the cable back in, PC4 registers again on its own, "
+     "catches up with the update log and rejoins the search pool."),
     (3, ("full", "A_490.png"),
-     "La comprobación de integridad lo confirma: los cuatrocientos cincuenta libros están en el índice de los cuatro ordenadores, "
-     "todos los documentos tienen sus dos copias y las respuestas coinciden con la referencia. No se ha perdido ningún dato."),
+     "The integrity check confirms it: all four hundred and fifty books are in the index on all four computers, "
+     "every document has its two copies and the answers match the reference. No data was lost."),
     (3, ("crop", "B_45.png", 0, 30, 1280, 720),
-     "Pasamos al diseño B, con los mismos cuatro ordenadores. Ahora el índice vive en Hazelcast y está dividido en doscientas setenta y una particiones. "
-     "Cada ordenador es dueño de unas sesenta y ocho y guarda la copia de seguridad de otras tantas, siempre en un ordenador distinto del dueño."),
+     "Now design B, on the same four computers. The index now lives in Hazelcast and is split into two hundred and seventy-one partitions. "
+     "Each computer owns about sixty-eight of them and holds the backups of about as many others, always on a different computer from the owner."),
     (3, ("crop", "B_110.png", 0, 280, 960, 540),
-     "Paramos el worker de PC4, también con carga activa. Hazelcast detecta que falta un miembro y convierte en principales "
-     "las copias de seguridad que tenían los demás, así que el índice sigue completo. A los cuarenta segundos, el supervisor vuelve a arrancar el worker."),
+     "We stop the worker on PC4, again under load. Hazelcast detects that a member is missing and promotes "
+     "the backup copies held by the others, so the index stays complete. Forty seconds later, the supervisor starts the worker again."),
     (4, ("crop", "B_195.png", 0, 30, 1280, 720),
-     "Resultado: PC4 sale del grupo en menos de dos segundos y se declara caído a los tres. "
-     "Otros workers recogen cuatro tareas que tenía a medias. Fallaron cinco peticiones justo en el momento de la caída, "
-     "pero no se perdió ningún dato."),
+     "Result: PC4 leaves the pool in under two seconds and is declared dead after three. "
+     "Other workers take over four tasks it had left unfinished. Five requests failed right at the moment of the crash, "
+     "but no data was lost."),
     (4, ("crop", "B_195.png", 0, 490, 960, 540),
-     "Y cuando PC4 vuelve, las particiones se reparten otra vez entre los cuatro miembros."),
+     "And when PC4 comes back, the partitions are spread again across all four members."),
     (4, ("slide", "results"),
-     "Con todas las pruebas del laboratorio, los dos diseños escalan de forma parecida al ingerir: de unos treinta y siete libros por segundo con un ordenador "
-     "a unos setenta con cuatro. B es algo más rápido buscando. La diferencia está en los fallos: con dos ordenadores caídos a la vez, "
-     "A no perdió nada, mientras que B perdió setenta y cinco libros de su índice, que hubo que reconstruir."),
+     "Across all the lab tests, both designs scale in a similar way when ingesting: from about thirty-seven books per second with one computer "
+     "to about seventy with four. B is somewhat faster at searching. The difference is in failures: with two computers down at once, "
+     "A lost nothing, while B lost seventy-five books from its index, which had to be rebuilt."),
     (4, ("slide", "conclusion"),
-     "Por eso recomendamos el diseño A: B es un once por ciento más rápido buscando, pero A aguanta la caída de nodos sin perder datos. "
-     "Muchas gracias."),
+     "That is why we recommend design A: B searches about twelve percent faster, but A survives node failures without losing data. "
+     "Thank you."),
 ]
 
 
@@ -101,21 +101,21 @@ def slide(kind):
     if kind == "title":
         d.text((120, 160), "[Stage 3] Search Engine Project", font=big, fill=GREEN)
         d.text((120, 250), "Calima Data · ULPGC · Big Data", font=mid, fill=WHITE)
-        d.text((120, 420), "Clúster de 4 PCs del laboratorio + portátil de infraestructura", font=txt, fill=GREY)
-        d.text((120, 540), "Diseño A", font=mid, fill=YELLOW)
-        d.text((120, 600), "Copia completa del índice (SQLite) en cada PC, alimentada por un log versionado", font=txt, fill=WHITE)
-        d.text((120, 720), "Diseño B", font=mid, fill=YELLOW)
-        d.text((120, 780), "Un índice repartido por términos en la RAM de todos (Hazelcast), 1 backup por partición", font=txt, fill=WHITE)
+        d.text((120, 420), "Cluster of 4 lab PCs + an infrastructure laptop", font=txt, fill=GREY)
+        d.text((120, 540), "Design A", font=mid, fill=YELLOW)
+        d.text((120, 600), "A full index copy (SQLite) on every PC, fed by a versioned log", font=txt, fill=WHITE)
+        d.text((120, 720), "Design B", font=mid, fill=YELLOW)
+        d.text((120, 780), "One index split by term over the RAM of all PCs (Hazelcast), 1 backup per partition", font=txt, fill=WHITE)
     elif kind == "results":
-        d.text((120, 90), "Resultados en el laboratorio (4 PCs)", font=big, fill=GREEN)
+        d.text((120, 90), "Lab results (4 PCs)", font=big, fill=GREEN)
         rows = [
-            ("", "Diseño A", "Diseño B"),
-            ("Ingesta, 1 -> 4 nodos", "38 -> 66 libros/s", "35 -> 73 libros/s"),
-            ("Búsquedas (16 clientes)", "7.370 /s, p95 2,7 ms", "8.200 /s, p95 2,4 ms"),
-            ("Cae 1 nodo", "0 fallos, sin pérdida", "0-214 fallos, sin pérdida"),
-            ("Caen 2 nodos", "0 fallos, sin pérdida", "236 fallos, 75 libros perdidos"),
-            ("", "", "(recuperados en 18 s)"),
-            ("Caen 3 nodos (límite)", "359 fallos, sin pérdida", "456 fallos, 142 perdidos"),
+            ("", "Design A", "Design B"),
+            ("Ingestion, 1 -> 4 nodes", "38 -> 66 books/s", "35 -> 73 books/s"),
+            ("Searches (16 clients)", "7,350 /s, p95 2.7 ms", "8,240 /s, p95 2.4 ms"),
+            ("1 node down", "0 failed, no loss", "0-214 failed, no loss"),
+            ("2 nodes down", "0 failed, no loss", "236 failed, 75 books lost"),
+            ("", "", "(rebuilt in 18 s)"),
+            ("3 nodes down (limit)", "359 failed, no loss", "456 failed, 142 lost"),
         ]
         y = 260
         for i, (a, b, c) in enumerate(rows):
@@ -125,9 +125,9 @@ def slide(kind):
             d.text((1260, y), c, font=mono, fill=color)
             y += 90 if i == 0 else 80
     elif kind == "conclusion":
-        d.text((120, 300), "Recomendación: diseño A", font=big, fill=GREEN)
-        d.text((120, 440), "B busca un 11 % más rápido,", font=mid, fill=WHITE)
-        d.text((120, 510), "pero A aguanta la caída de nodos sin perder ningún dato.", font=mid, fill=WHITE)
+        d.text((120, 300), "Recommendation: design A", font=big, fill=GREEN)
+        d.text((120, 440), "B searches 12 % faster,", font=mid, fill=WHITE)
+        d.text((120, 510), "but A survives node failures without losing any data.", font=mid, fill=WHITE)
         d.text((120, 720), "Calima Data · ULPGC", font=txt, fill=GREY)
     return img
 
@@ -157,7 +157,7 @@ def main():
     lines = []
     t = 0.0
     concat = []
-    guion = ["# Guion del vídeo (Stage 3, Calima Data)", ""]
+    guion = ["# Video script (Stage 3, Calima Data)", "", "Cada persona graba UN solo audio con todos sus fragmentos seguidos y en orden. Los tiempos son orientativos: el montaje se ajusta a lo que dure cada audio.", ""]
     current = None
     for n, ((speaker, spec, text), dur) in enumerate(zip(SEGMENTS, durations), 1):
         kind = spec[0]
