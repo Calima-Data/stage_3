@@ -39,7 +39,7 @@ public final class Lab {
               COORDINATOR_URL [http://localhost:7000]  GATEWAY_URL [http://localhost:8080]
               GATEWAY_ADMIN_URL [http://localhost:8081]  RESULTS_DIR [results/runs]  LABEL [a name for this configuration]
               ADMIN_TOKEN [calima-lab]  CORPUS_DIR [workload/corpus]  QUERIES [workload/queries.txt]
-            See README.md and docs/GUIA_LABORATORIO.md for the full procedure.
+            See README.md for the full procedure.
             """;
 
     private Lab() {

@@ -7,7 +7,7 @@
 The zip holds the four executable jars at the same paths as in the repository, the deployment
 configurations, the workload (with the downloaded corpus, so the lab needs no Internet access),
 the scripts and the documentation. Unzip it on each lab machine's LOCAL disk and run the commands
-of docs/GUIA_LABORATORIO.md from the unzipped folder.
+of the README from the unzipped folder.
 """
 import sys
 import zipfile

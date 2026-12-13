@@ -11,7 +11,6 @@ purpose to compare availability and data integrity.
 - **Demonstration video:** `<add the unlisted YouTube link here>` — *[Stage 3] Search Engine Project – Calima Data (ULPGC)*
 - **Report:** [docs/REPORT.md](docs/REPORT.md) (PDF in the virtual campus)
 - **Design decisions:** [docs/DECISIONS.md](docs/DECISIONS.md)
-- **Lab procedure, step by step (Spanish):** [docs/PASOS_LABORATORIO.md](docs/PASOS_LABORATORIO.md) (the one used in the lab session; [docs/GUIA_LABORATORIO.md](docs/GUIA_LABORATORIO.md) is the generic version)
 - **Results of the lab session (11 Dec 2026):** [results/lab/](results/lab/), tables in [results/lab/figures/tables.md](results/lab/figures/tables.md)
 
 ## Contents
@@ -161,8 +160,7 @@ worker must appear with its machine's IP, `alive=true` and `pool=true`.
 start them a few seconds apart. If the lab network needs it, list the members explicitly with
 `HZ_MEMBERS=<ip1>:5701,<ip2>:5701,...` on each worker.
 
-The full procedure, with the order of the experiments, timings and what to film, is in
-[docs/GUIA_LABORATORIO.md](docs/GUIA_LABORATORIO.md).
+The order of the experiments is in [Run the experiments](#run-the-experiments) and section 4 of the report.
 
 ### How the lab session was actually run
 
@@ -174,9 +172,7 @@ package from the infrastructure machine (`python -m http.server 8000`), then pol
 `http://<INFRA>:8000/control/pcN.txt` every 2 s and starts the design-A or design-B worker, or stops it,
 when that file says `A`, `B` or `off`. [scripts/lab/run_design.sh](scripts/lab/run_design.sh) then ran
 every experiment of one design unattended, changing the number of workers through those control files;
-its logs are in `results/lab/driver-logs/`. [scripts/lab/video_A.ps1](scripts/lab/video_A.ps1) and
-[video_B.ps1](scripts/lab/video_B.ps1) are the guided demonstrations filmed for the video, and
-[build_video.py](scripts/lab/build_video.py) assembled it. Exact steps: [docs/PASOS_LABORATORIO.md](docs/PASOS_LABORATORIO.md).
+its logs (the driver's output and the coordinator's and gateway's logs) are in `results/lab/driver-logs/`.
 
 ## Run the experiments
 
@@ -305,7 +301,7 @@ worker/        pipeline threads, document store, design A (LocalReplica), design
 tools/         lab tool: Gutenberg stand-in, corpus, matrix, trace, bench, chaos, integrity
 deploy/        designA/ and designB/: the configuration of each process
 workload/      corpus_ids.txt, queries.txt, words.txt (from the course client)
-scripts/       local_cluster.py, make_queries.py, plot_results.py, build_pdf.py; lab/: agent, driver, video
-docs/          REPORT.md, DECISIONS.md, GUIA_LABORATORIO.md, PASOS_LABORATORIO.md, figures/
+scripts/       local_cluster.py, make_queries.py, plot_results.py, build_pdf.py; lab/: per-PC agent and experiment driver
+docs/          REPORT.md (and PDF), DECISIONS.md, figures/
 results/       lab/ (the report's results), pilot/ (one-laptop validation)
 ```

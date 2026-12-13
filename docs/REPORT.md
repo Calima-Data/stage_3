@@ -288,7 +288,7 @@ what the nodes hold after recovery, and the query set against the reference) are
 
 ### 4.6 Reproducing
 
-The commands, in order, are in [docs/PASOS_LABORATORIO.md](https://github.com/Calima-Data/stage_3/blob/main/docs/PASOS_LABORATORIO.md) and the README; every run writes
+The deployment commands and the experiments, in order, are in the README; every run writes
 `results/runs/<run_id>/` and a line in `results/runs/index.csv`. The lab session itself was driven by
 `scripts/lab/run_design.sh` (the whole sequence of one design, unattended), with the per-machine agent of
 section 2.1; their output is in `results/lab/driver-logs/`.
