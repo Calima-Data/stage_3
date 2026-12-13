@@ -94,7 +94,8 @@ and behaviour under node loss, with availability and data integrity judged separ
 | PC4 | Worker `pc4` | PC-1426 / 10.22.146.90 | 12 | 32 GB | 1 worker under its supervisor |
 
 The four worker machines are not identical (two with 8 cores and two with 12), which matters for the
-scaling study: the 1- and 3-node configurations use PC1, and PC3 joins at three nodes.
+scaling study: the 1-node configuration is PC1 (8 cores), the second machine is PC2 (12 cores), the third
+PC3 (8 cores) and the fourth PC4 (12 cores).
 
 Every lab computer ran a small agent (`scripts/lab/agent-template.ps1`), started once by hand, that
 downloads the package and the JDK from the infrastructure machine and keeps the worker in the state the
@@ -470,7 +471,7 @@ Fault type: controlled process stop, restart after 40 s, except the cable run. T
   and other workers claimed them within 0.5–3 s; every book ended INDEXED, none twice.
 - **Recovery.** A recovered A replica must apply every update it missed before it is ready: it served again
   64–72 s after the fault, 24–32 s after its restart. A recovered B member is ready as soon as it rejoins:
-  51–53 s after the fault, 11–12 s after its restart.
+  51–53 s after the fault, 11–13 s after its restart.
 - **Documents.** No acknowledged document was lost in any run: the stopped machines' disks survived, and
   documents ingested during the fault keep a single copy until re-replication exists (9 to 146 of 450
   *under-replicated*, decision D4).
@@ -499,7 +500,7 @@ search behaviour does not depend on other machines:
 - *Freshness*: updates appear within 30–45 ms in B against about 150–200 ms in A, and an A replica needs
   10–17 s to absorb a burst (Table 6).
 - *Recovery*: a returning A replica replays everything it missed before serving (24–32 s after its restart,
-  against 11–12 s for B).
+  against 11–13 s for B).
 - *Storage*: a full index per replica, 343 MB cluster-wide at four machines against B's 101 MB, though B's is
   in RAM and its members' heaps are two to three times larger (Table 7).
 - *Coordinator*: A's index log lives there; while it is down, A replicas serve but receive no new updates.
@@ -528,8 +529,8 @@ replica does not replay the whole log; and, for B, two backups, which the same r
 **Notes on the lab session.** The course's `load-test.jar` failed in the lab with
 `NoClassDefFoundError: sun/misc/IOUtils`: the jar distributed in the virtual campus was compiled from an older
 source than the JDK 9+ `Main.java` in the same zip. It is recompiled from that unchanged source in
-`workload/course-client/` (see its README), and checked against the cluster: 565 requests and no exceptions in
-its first minute. No lab result depends on it; the benchmarks use the lab tool's own load generator.
+`workload/course-client/` (see its README), and checked afterwards against a one-machine cluster: 565 requests
+and no exceptions in its first minute. No lab result depends on it; the benchmarks use the lab tool's own load generator.
 
 ## Appendix A. Stage 2 review: corrections
 

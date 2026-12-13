@@ -140,7 +140,7 @@ machine as the **infrastructure machine**; write down its IP (`INFRA`).
 **1. Infrastructure machine** (one terminal each, from the repository folder):
 
 ```bash
-java -jar tools/target/tools.jar fetch-corpus                       # once: the 80 real books, ~45 MB
+java -jar tools/target/tools.jar fetch-corpus                       # once: the 80 real books, ~54 MB
 java -jar tools/target/tools.jar mock                                # Gutenberg stand-in, :7900
 java -DCONFIG=deploy/designA/coordinator.properties -jar coordinator/target/coordinator.jar
 java -DCONFIG=deploy/designA/gateway.properties -jar gateway/target/gateway.jar
