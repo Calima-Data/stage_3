@@ -10,8 +10,8 @@
 | **Academic year** | 2026/2027 |
 | **Group** | Calima Data |
 | **Members** | Abdelaziz Choukri Mohamed (42247957Q)<br>Guillermo Oltra Rodriguez (49497939F)<br>Jose Jesus Perez Suarez (42421772C)<br>Livingstone Amanfo Ofori |
-| **Repository** | https://github.com/Calima-Data/stage_3 |
-| **Video** | https://youtu.be/QgwpXSqGTOo |
+| **Repository** | [https://github.com/Calima-Data/stage_3](https://github.com/Calima-Data/stage_3) |
+| **Video** | [https://youtu.be/QgwpXSqGTOo](https://youtu.be/QgwpXSqGTOo) |
 
 </div>
 
