@@ -8,7 +8,7 @@ and a gateway route queries to ready instances only. Two designs that differ in 
 lives and how updates reach search** are deployed, measured under the same workload, and broken on
 purpose to compare availability and data integrity.
 
-- **Demonstration video:** `<add the unlisted YouTube link here>` — *[Stage 3] Search Engine Project – Calima Data (ULPGC)*
+- **Demonstration video:** https://youtu.be/QgwpXSqGTOo — *[Stage 3] Search Engine Project – Calima Data (ULPGC)*
 - **Report:** [docs/REPORT.md](docs/REPORT.md) (PDF in the virtual campus)
 - **Design decisions:** [docs/DECISIONS.md](docs/DECISIONS.md)
 - **Results of the lab session (11 Dec 2026):** [results/lab/](results/lab/), tables in [results/lab/figures/tables.md](results/lab/figures/tables.md)

@@ -11,7 +11,7 @@
 | **Group** | Calima Data |
 | **Members** | Abdelaziz Choukri Mohamed (42247957Q)<br>Guillermo Oltra Rodriguez (49497939F)<br>Jose Jesus Perez Suarez (42421772C)<br>Livingstone Amanfo Ofori |
 | **Repository** | https://github.com/Calima-Data/stage_3 |
-| **Video** | `<unlisted YouTube link>` |
+| **Video** | https://youtu.be/QgwpXSqGTOo |
 
 </div>
 
